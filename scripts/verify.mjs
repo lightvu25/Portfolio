@@ -642,8 +642,86 @@ async function main() {
             path: path.join(SCREENSHOT_DIR, "game-hero-375.png"),
             fullPage: false,
           });
+
+          const mobileHeroAudit = await respPage.evaluate(() => {
+            const avatarBox = document.querySelector("#hero .hero-avatar-box");
+            const avatarRect = avatarBox?.getBoundingClientRect();
+            const horizonEl = document.querySelector("#hero > div:nth-child(2)");
+            const horizonRect = horizonEl?.getBoundingClientRect();
+            const btns = Array.from(document.querySelectorAll("#hero .hero-action-btn")).map(
+              (el) => el.getBoundingClientRect()
+            );
+            const minTop = btns.length ? Math.min(...btns.map((r) => r.top)) : 0;
+            const maxTop = btns.length ? Math.max(...btns.map((r) => r.top)) : 0;
+            return {
+              avatarWidth: avatarRect ? Math.round(avatarRect.width) : 0,
+              straddlesHorizon: Boolean(
+                avatarRect &&
+                  horizonRect &&
+                  avatarRect.top < horizonRect.top &&
+                  avatarRect.bottom > horizonRect.bottom
+              ),
+              btnCount: btns.length,
+              singleRow: btns.length === 6 && maxTop - minTop <= 4,
+              compactIcons:
+                btns.length === 6 &&
+                btns.every((r) => r.width <= 54 && r.height <= 54),
+            };
+          });
+          assert(
+            mobileHeroAudit.avatarWidth >= 130 &&
+              mobileHeroAudit.straddlesHorizon &&
+              mobileHeroAudit.singleRow &&
+              mobileHeroAudit.compactIcons,
+            `Expected larger straddling avatar and 6 single-row compact icon buttons on mobile Hero 375px (${JSON.stringify(mobileHeroAudit)})`
+          );
+
+          await respPage.evaluate(() => {
+            document.getElementById("game-01")?.scrollIntoView({ behavior: "auto" });
+          });
+          await respPage.waitForTimeout(250);
+          await respPage.screenshot({
+            path: path.join(SCREENSHOT_DIR, "game-project-01-375.png"),
+            fullPage: false,
+          });
+
+          const mobileStageAudit = await respPage.evaluate(() => {
+            const media = document
+              .querySelector("#game-01 [data-stage-media]")
+              ?.getBoundingClientRect();
+            const info = document
+              .querySelector("#game-01 [data-stage-info]")
+              ?.getBoundingClientRect();
+            return {
+              mediaBottom: media ? Math.round(media.bottom) : -1,
+              infoTop: info ? Math.round(info.top) : -1,
+            };
+          });
+          assert(
+            mobileStageAudit.mediaBottom > 0 &&
+              mobileStageAudit.infoTop > 0 &&
+              mobileStageAudit.mediaBottom <= mobileStageAudit.infoTop + 8,
+            `Expected media above info on mobile #game-01 375px (${JSON.stringify(mobileStageAudit)})`
+          );
+
+          await respPage.evaluate(() => {
+            document.getElementById("outro")?.scrollIntoView({ behavior: "auto" });
+          });
+          await respPage.waitForTimeout(250);
+          await respPage.screenshot({
+            path: path.join(SCREENSHOT_DIR, "game-outro-375.png"),
+            fullPage: false,
+          });
+        }
+        if (route === "/web-service/" && width === 375) {
+          await respPage.waitForTimeout(750);
+          await respPage.screenshot({
+            path: path.join(SCREENSHOT_DIR, "web-service-375.png"),
+            fullPage: false,
+          });
         }
         if (route === "/web-service/" && width === 1440) {
+          await respPage.waitForTimeout(750);
           await respPage.screenshot({
             path: path.join(SCREENSHOT_DIR, "web-service-1440.png"),
             fullPage: false,
@@ -665,43 +743,514 @@ async function main() {
     );
     await respContext.close();
 
-    // 3. Web Service /web-service/services/ Regression Test (Package pre-fill + Form validation + Demo Mode)
-    console.log("3. Testing /web-service/services/ form validation & Demo Mode...");
+    // 3. Web Service /web-service/ Split Navbar, Hero Desc Above CTAs, Clear Glass, Particle Mesh, 4-Stage Magnetic Scroll & Contact Section
+    console.log(
+      "3. Testing /web-service/ split navbar, hero desc, clear glass, magnetic scroll, particle mesh & contact..."
+    );
     const wsContext = await browser.newContext({
-      viewport: { width: 1280, height: 900 },
+      viewport: { width: 1440, height: 900 },
     });
     const wsPage = await wsContext.newPage();
-    await wsPage.goto(`${baseUrl}/web-service/services/`, {
+    const wsConsoleErrors = [];
+    const wsPageErrors = [];
+    wsPage.on("console", (msg) => {
+      if (msg.type() === "error") wsConsoleErrors.push(msg.text());
+    });
+    wsPage.on("pageerror", (err) => {
+      wsPageErrors.push(err.message);
+    });
+
+    await wsPage.goto(`${baseUrl}/web-service/`, {
       waitUntil: "networkidle",
     });
+    await wsPage.waitForTimeout(950);
 
-    await wsPage
-      .getByRole("link", { name: /inquire about studio & business/i })
-      .click();
-    await wsPage.waitForTimeout(200);
-    const selectedType = await wsPage
-      .locator('select[name="websiteType"]')
-      .inputValue();
+    const wsAudit = await wsPage.evaluate(() => {
+      const intro = document.getElementById("intro");
+      const introText = intro?.textContent || "";
+      const hasIntro = Boolean(intro);
+      const hasProducts = Boolean(document.getElementById("products"));
+      const hasPricing = Boolean(document.getElementById("pricing"));
+      const hasContact = Boolean(document.getElementById("contact"));
+      const hasParticleCanvas = Boolean(
+        document.querySelector("[data-ws-particle-canvas]")
+      );
+      const orbStage = document.querySelector("[data-ws-orb-stage]");
+      const hasOrbCanvas = Boolean(
+        document.querySelector("[data-ws-orb-canvas]")
+      );
+      const orbXAtIntro = orbStage
+        ? parseFloat(orbStage.getAttribute("data-orb-x") || "999")
+        : 999;
+      const orbModeAtIntro = orbStage?.getAttribute("data-orb-mode") || "";
+      const orbPointsMixAtIntro = orbStage
+        ? parseFloat(orbStage.getAttribute("data-orb-points-mix") || "1")
+        : 1;
+      const rootScrollbarWidth = getComputedStyle(
+        document.documentElement
+      ).scrollbarWidth;
+      const nativeScrollbarPx =
+        window.innerWidth - document.documentElement.clientWidth;
+
+      const header = document.querySelector("header");
+      const headerText = header?.innerText || "";
+      const navbarRow = document.querySelector("[data-ws-navbar-row]");
+      const navbarRowStyle = navbarRow ? getComputedStyle(navbarRow) : null;
+      const navbarRowFilter = navbarRowStyle
+        ? navbarRowStyle.backdropFilter ||
+          navbarRowStyle.webkitBackdropFilter ||
+          ""
+        : "";
+      const centerNav = document.querySelector(
+        'header nav[aria-label="Điều hướng chính"]'
+      );
+      const centerNavStyle = centerNav ? getComputedStyle(centerNav) : null;
+      const centerNavFilter = centerNavStyle
+        ? centerNavStyle.backdropFilter ||
+          centerNavStyle.webkitBackdropFilter ||
+          ""
+        : "";
+      const centerNavLinkCount = centerNav
+        ? centerNav.querySelectorAll("a").length
+        : 0;
+      const avatarBtn = document.querySelector("[data-ws-nav-avatar-btn]");
+      const contactBtn = document.querySelector("[data-ws-nav-contact]");
+      const navAvatar = document.querySelector("[data-ws-nav-avatar]");
+      const navAvatarLoaded = Boolean(
+        navAvatar && navAvatar.complete && navAvatar.naturalWidth > 0
+      );
+
+      const heroDesc = document.querySelector("#intro [data-ws-hero-desc]");
+      const heroCtas = document.querySelector("#intro [data-ws-hero-ctas]");
+      const heroDescRect = heroDesc?.getBoundingClientRect();
+      const heroCtasRect = heroCtas?.getBoundingClientRect();
+      const heroDescText = heroDesc?.textContent?.trim() || "";
+
+      const primaryBtn = document.querySelector(".lg-btn-dark");
+      const lightBtn = document.querySelector(".lg-btn-light");
+      const surfaceEl = document.querySelector(".lg-surface");
+      const zaloBtn = document.querySelector('#intro button[aria-label*="Zalo"]');
+      const emailBtn = document.querySelector('#intro button[aria-label*="Email"]');
+
+      const parseAlpha = (rgbaStr) => {
+        const m = rgbaStr.match(
+          /rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*([\d.]+))?\s*\)/
+        );
+        if (!m) return 1;
+        return m[1] === undefined ? 1 : parseFloat(m[1]);
+      };
+
+      const primaryStyle = primaryBtn ? getComputedStyle(primaryBtn) : null;
+      const lightStyle = lightBtn ? getComputedStyle(lightBtn) : null;
+      const surfaceStyle = surfaceEl ? getComputedStyle(surfaceEl) : null;
+      const zaloStyle = zaloBtn ? getComputedStyle(zaloBtn) : null;
+      const emailStyle = emailBtn ? getComputedStyle(emailBtn) : null;
+
+      const lightFilter = lightStyle
+        ? lightStyle.backdropFilter || lightStyle.webkitBackdropFilter || ""
+        : "";
+      const surfaceFilter = surfaceStyle
+        ? surfaceStyle.backdropFilter || surfaceStyle.webkitBackdropFilter || ""
+        : "";
+
+      const forbiddenLinks = document.querySelectorAll(
+        '.web-service-root a[href*="github.com"], .web-service-root a[href*="linkedin.com"]'
+      ).length;
+      const introAvatarCount = document.querySelectorAll(
+        '#intro img[src*="ava"], #intro img[alt*="Chân dung"]'
+      ).length;
+      const descCount = document.querySelectorAll("[data-ws-head-desc]").length;
+      const headPillCount = document.querySelectorAll(
+        "[data-ws-section-head] .lg-pill"
+      ).length;
+
+      return {
+        hasIntro,
+        hasProducts,
+        hasPricing,
+        hasContact,
+        hasParticleCanvas,
+        hasOrbCanvas,
+        orbXAtIntro,
+        orbModeAtIntro,
+        orbPointsMixAtIntro,
+        scrollbarHidden:
+          rootScrollbarWidth === "none" && nativeScrollbarPx === 0,
+        headerHasName: headerText.includes("Vũ Minh Quang"),
+        navAvatarLoaded,
+        splitNavbarValid: Boolean(
+          navbarRowStyle &&
+            navbarRowStyle.backgroundColor === "rgba(0, 0, 0, 0)" &&
+            (!navbarRowFilter || navbarRowFilter === "none") &&
+            centerNavStyle &&
+            centerNavFilter.includes("blur") &&
+            centerNavLinkCount === 3 &&
+            avatarBtn &&
+            contactBtn &&
+            centerNav &&
+            !centerNav.contains(avatarBtn) &&
+            !centerNav.contains(contactBtn)
+        ),
+        heroDescAboveCtas: Boolean(
+          heroDescText.length > 20 &&
+            heroDescRect &&
+            heroCtasRect &&
+            heroDescRect.bottom <= heroCtasRect.top + 4
+        ),
+        primaryFlatSolid: Boolean(
+          primaryStyle &&
+            primaryStyle.backgroundImage === "none" &&
+            primaryStyle.backgroundColor === "rgb(29, 78, 216)"
+        ),
+        lightClearGlass: Boolean(
+          lightStyle &&
+            lightStyle.backgroundImage === "none" &&
+            lightFilter.includes("blur") &&
+            parseAlpha(lightStyle.backgroundColor) <= 0.35
+        ),
+        surfaceClearGlass: Boolean(
+          surfaceStyle &&
+            surfaceFilter.includes("blur") &&
+            parseAlpha(surfaceStyle.backgroundColor) <= 0.3
+        ),
+        zaloMatchesEmail: Boolean(
+          zaloStyle &&
+            emailStyle &&
+            zaloStyle.backgroundColor === emailStyle.backgroundColor &&
+            zaloStyle.backgroundImage === "none"
+        ),
+        forbiddenLinks,
+        introAvatarCount,
+        hasHeroTitle: /web\s*developer/i.test(introText),
+        descCount,
+        headPillCount,
+      };
+    });
+
     assert(
-      selectedType === "business-website",
-      `Expected pricing CTA on /web-service/services/ to preset 'business-website', got '${selectedType}'`
+      wsAudit.hasIntro &&
+        wsAudit.hasProducts &&
+        wsAudit.hasPricing &&
+        wsAudit.hasContact &&
+        wsAudit.hasParticleCanvas &&
+        wsAudit.hasOrbCanvas,
+      `Expected 4 sections (#intro, #products, #pricing, #contact), particle canvas & 3D orb canvas on /web-service/ (${JSON.stringify(wsAudit)})`
+    );
+    assert(
+      wsAudit.scrollbarHidden &&
+        !wsAudit.headerHasName &&
+        wsAudit.navAvatarLoaded &&
+        wsAudit.splitNavbarValid &&
+        wsAudit.heroDescAboveCtas,
+      `Expected split floating navbar, hero desc above CTAs, hidden scrollbar, no 'Vũ Minh Quang' in header & loaded avatar icon (${JSON.stringify(wsAudit)})`
+    );
+    assert(
+      wsAudit.primaryFlatSolid &&
+        wsAudit.lightClearGlass &&
+        wsAudit.surfaceClearGlass &&
+        wsAudit.zaloMatchesEmail,
+      `Expected flat solid cobalt primary, ultra-clear glass buttons/cards & uniform Zalo color (${JSON.stringify(wsAudit)})`
+    );
+    assert(
+      Math.abs(wsAudit.orbXAtIntro) < 0.12 &&
+        wsAudit.orbModeAtIntro === "glass" &&
+        wsAudit.orbPointsMixAtIntro <= 0.001 &&
+        wsAudit.forbiddenLinks === 0 &&
+        wsAudit.introAvatarCount === 0 &&
+        wsAudit.hasHeroTitle &&
+        wsAudit.descCount === 0 &&
+        wsAudit.headPillCount === 0,
+      `Expected clean centered orb at Hero with 0 portraits/descriptions/pills/GitHub/LinkedIn (${JSON.stringify(wsAudit)})`
     );
 
-    await wsPage.locator('input[name="name"]').fill("Linh Nguyen");
-    await wsPage
-      .locator('input[name="email"]')
-      .fill("linh@example-studio.vn");
-    await wsPage
-      .locator('textarea[name="description"]')
-      .fill("Testing form validation and demo mode after moving to /web-service.");
-    await wsPage
-      .getByRole("button", { name: /validate project brief/i })
-      .click();
-    await wsPage.waitForSelector("text=Validated in Demo Mode", {
-      timeout: 3000,
+    // Interactive cursor glider test in Navbar
+    const productsNavLink = wsPage
+      .locator('header nav[aria-label="Điều hướng chính"]')
+      .getByRole("link", { name: /^sản phẩm$/i });
+    await productsNavLink.hover();
+    await wsPage.waitForTimeout(180);
+    const pillIndexHover = await wsPage
+      .locator("[data-ws-nav-glider]")
+      .getAttribute("data-pill-index");
+    assert(
+      pillIndexHover === "1",
+      `Expected cursor hover over 'Sản phẩm' to move nav glider to index 1, got '${pillIndexHover}'`
+    );
+    await wsPage.mouse.move(720, 450);
+
+    // Magnetic Scroll Test (Stage 0 -> Stage 1) with 0.5s cooldown: two rapid wheels 120ms apart -> strictly 1 stage (#products)
+    await wsPage.mouse.wheel(0, 180);
+    await wsPage.waitForTimeout(120);
+    await wsPage.mouse.wheel(0, 180);
+    await wsPage.waitForTimeout(1050);
+
+    const productsAfterSnap = await wsPage.evaluate(() => {
+      const productsEl = document.getElementById("products");
+      const rect = productsEl?.getBoundingClientRect();
+      const stage = document.querySelector("[data-ws-orb-stage]");
+      const orbX = stage ? parseFloat(stage.getAttribute("data-orb-x") || "0") : 0;
+      const orbMode = stage?.getAttribute("data-orb-mode") || "";
+      const filterCount = document.querySelectorAll('#products [aria-label*="Lọc"]').length;
+      const activeProjects = document.querySelectorAll("[data-ws-active-project]").length;
+      const counter = document.querySelector("[data-ws-project-counter]")?.textContent?.trim() || "";
+      const title = document.querySelector("[data-ws-project-title]")?.textContent?.trim() || "";
+      const previewLink = document.querySelector("#products [data-ws-preview-link]");
+      const previewImg = previewLink?.querySelector("img");
+      const previewRect = previewLink?.getBoundingClientRect();
+      return {
+        top: rect ? Math.round(rect.top) : 9999,
+        orbX,
+        orbMode,
+        filterCount,
+        activeProjects,
+        counter,
+        title,
+        previewHref: previewLink?.getAttribute("href") || "",
+        previewTarget: previewLink?.getAttribute("target") || "",
+        imgSrc: previewImg?.getAttribute("src") || "",
+        imgLoaded: Boolean(previewImg && previewImg.complete && previewImg.naturalWidth > 0),
+        previewWidth: previewRect ? Math.round(previewRect.width) : 0,
+        previewHeight: previewRect ? Math.round(previewRect.height) : 0,
+      };
     });
+
+    assert(
+      Math.abs(productsAfterSnap.top) <= 8 &&
+        productsAfterSnap.orbX < -0.15 &&
+        productsAfterSnap.orbMode === "points",
+      `Expected 0.5s cooldown magnetic scroll to land strictly on #products with orb LEFT & particle mode (${JSON.stringify(productsAfterSnap)})`
+    );
+    assert(
+      productsAfterSnap.filterCount === 0 &&
+        productsAfterSnap.activeProjects === 1 &&
+        productsAfterSnap.counter === "01 / 03" &&
+        productsAfterSnap.title === "Bấu Chụp Choẹt" &&
+        productsAfterSnap.previewHref.includes("bauchupchoet.vercel.app") &&
+        productsAfterSnap.previewTarget === "_blank" &&
+        productsAfterSnap.imgSrc.includes("/projects/bau-chup-choet/cover.jpg") &&
+        productsAfterSnap.imgLoaded &&
+        productsAfterSnap.previewWidth >= 720 &&
+        productsAfterSnap.previewHeight >= 400,
+      `Expected enlarged clickable preview UI at 01 / 03 (${JSON.stringify(productsAfterSnap)})`
+    );
+
+    await wsPage.screenshot({
+      path: path.join(SCREENSHOT_DIR, "web-service-products-1440.png"),
+      fullPage: false,
+    });
+
+    // Advance carousel via Next button -> verify 2nd project loads real screenshot + clickable liveUrl
+    await wsPage
+      .locator("#products")
+      .getByRole("button", { name: /^dự án tiếp$/i })
+      .click();
+    await wsPage.waitForTimeout(700);
+    const products02Audit = await wsPage.evaluate(() => {
+      const link = document.querySelector("#products [data-ws-preview-link]");
+      const img = link?.querySelector("img");
+      return {
+        counter: document.querySelector("[data-ws-project-counter]")?.textContent?.trim() || "",
+        title: document.querySelector("[data-ws-project-title]")?.textContent?.trim() || "",
+        href: link?.getAttribute("href") || "",
+        imgSrc: img?.getAttribute("src") || "",
+        imgLoaded: Boolean(img && img.complete && img.naturalWidth > 0),
+      };
+    });
+    assert(
+      products02Audit.counter === "02 / 03" &&
+        products02Audit.title === "Apex MediCare" &&
+        products02Audit.href.includes("memoir-of-agony") &&
+        products02Audit.imgSrc.includes("/projects/apex-medicare/cover.jpg") &&
+        products02Audit.imgLoaded,
+      `Expected 02 / 03 Apex MediCare with cover.jpg & memoir-of-agony link, got ${JSON.stringify(products02Audit)}`
+    );
+    await wsPage.screenshot({
+      path: path.join(SCREENSHOT_DIR, "web-service-products-02-1440.png"),
+      fullPage: false,
+    });
+
+    // Advance carousel via Next button -> verify 3rd project loads real screenshot + clickable liveUrl
+    await wsPage
+      .locator("#products")
+      .getByRole("button", { name: /^dự án tiếp$/i })
+      .click();
+    await wsPage.waitForTimeout(700);
+    const products03Audit = await wsPage.evaluate(() => {
+      const link = document.querySelector("#products [data-ws-preview-link]");
+      const img = link?.querySelector("img");
+      return {
+        counter: document.querySelector("[data-ws-project-counter]")?.textContent?.trim() || "",
+        title: document.querySelector("[data-ws-project-title]")?.textContent?.trim() || "",
+        href: link?.getAttribute("href") || "",
+        imgSrc: img?.getAttribute("src") || "",
+        imgLoaded: Boolean(img && img.complete && img.naturalWidth > 0),
+      };
+    });
+    assert(
+      products03Audit.counter === "03 / 03" &&
+        products03Audit.title === "Lumen Living" &&
+        products03Audit.href.includes("portfolio.quang2005.workers.dev") &&
+        products03Audit.imgSrc.includes("/projects/lumen-living/cover.jpg") &&
+        products03Audit.imgLoaded,
+      `Expected 03 / 03 Lumen Living with cover.jpg & portfolio.quang2005.workers.dev link, got ${JSON.stringify(products03Audit)}`
+    );
+    await wsPage.screenshot({
+      path: path.join(SCREENSHOT_DIR, "web-service-products-03-1440.png"),
+      fullPage: false,
+    });
+
+    // Wrap back to 01 / 03 before wheeling to #pricing
+    await wsPage
+      .locator("#products")
+      .getByRole("button", { name: /^dự án tiếp$/i })
+      .click();
+    await wsPage.waitForTimeout(350);
+
+    // Magnetic Scroll Stage 1 -> Stage 2 (#pricing) after cooldown -> verify orb RIGHT + points, wider 3 tiers & count-up prices
+    await wsPage.mouse.wheel(0, 180);
+    await wsPage.waitForTimeout(1600);
+
+    const pricingAudit = await wsPage.evaluate(() => {
+      const pricingEl = document.getElementById("pricing");
+      const rect = pricingEl?.getBoundingClientRect();
+      const stage = document.querySelector("[data-ws-orb-stage]");
+      const orbX = stage ? parseFloat(stage.getAttribute("data-orb-x") || "0") : 0;
+      const orbMode = stage?.getAttribute("data-orb-mode") || "";
+      const tierCount = document.querySelectorAll("#pricing article").length;
+      const pricingGrid = document.querySelector("#pricing article")?.parentElement;
+      const gridWidth = pricingGrid ? Math.round(pricingGrid.getBoundingClientRect().width) : 0;
+      const prices = Array.from(
+        document.querySelectorAll("#pricing [data-ws-count-to]")
+      ).map((el) => el.textContent?.trim() || "");
+      const formCount = document.querySelectorAll(".web-service-root form").length;
+      return {
+        top: rect ? Math.round(rect.top) : 9999,
+        orbX,
+        orbMode,
+        tierCount,
+        gridWidth,
+        prices,
+        formCount,
+      };
+    });
+
+    assert(
+      Math.abs(pricingAudit.top) <= 8 &&
+        pricingAudit.orbX > 0.15 &&
+        pricingAudit.orbMode === "points",
+      `Expected magnetic scroll to land on #pricing with orb RIGHT & particle mode (${JSON.stringify(pricingAudit)})`
+    );
+    assert(
+      pricingAudit.tierCount === 3 &&
+        pricingAudit.gridWidth >= 1150 &&
+        pricingAudit.formCount === 0,
+      `Expected 3 wider pricing tiers (width >= 1150) and 0 forms (${JSON.stringify(pricingAudit)})`
+    );
+    assert(
+      JSON.stringify(pricingAudit.prices) ===
+        JSON.stringify(["3.500.000đ", "8.000.000đ", "16.000.000đ+"]),
+      `Expected count-up prices to finish at ["3.500.000đ","8.000.000đ","16.000.000đ+"], got ${JSON.stringify(pricingAudit.prices)}`
+    );
+
+    await wsPage.screenshot({
+      path: path.join(SCREENSHOT_DIR, "web-service-pricing-1440.png"),
+      fullPage: false,
+    });
+
+    // Click tier button -> snaps to Stage 3 (#contact) with orb back at CENTER, "Hãy liên hệ tôi" heading & uniform glass contact channels
+    await wsPage
+      .locator("#pricing")
+      .getByRole("button", { name: /chọn gói studio & dn/i })
+      .click();
+    await wsPage.waitForTimeout(1250);
+
+    const contactAudit = await wsPage.evaluate(() => {
+      const contactEl = document.getElementById("contact");
+      const rect = contactEl?.getBoundingClientRect();
+      const stage = document.querySelector("[data-ws-orb-stage]");
+      const orbX = stage ? parseFloat(stage.getAttribute("data-orb-x") || "999") : 999;
+      const orbMode = stage?.getAttribute("data-orb-mode") || "";
+      const orbPointsMix = stage
+        ? parseFloat(stage.getAttribute("data-orb-points-mix") || "1")
+        : 1;
+      const title =
+        document.querySelector("[data-ws-contact-title]")?.textContent?.trim() ||
+        "";
+      const text = contactEl?.innerText || "";
+      const items = Array.from(
+        document.querySelectorAll("#contact [data-ws-contact-list] > *")
+      );
+      const rects = items.map((el) => el.getBoundingClientRect());
+      const minTop = rects.length ? Math.min(...rects.map((r) => r.top)) : 0;
+      const maxTop = rects.length ? Math.max(...rects.map((r) => r.top)) : 0;
+      const bgs = items.map((el) => getComputedStyle(el).backgroundColor);
+      const bgImgs = items.map((el) => getComputedStyle(el).backgroundImage);
+      const opacities = items.map((el) => parseFloat(getComputedStyle(el).opacity || "0"));
+      const formCount = document.querySelectorAll(".web-service-root form").length;
+      const zaloBtn = items[0];
+      const emailLink = items[1];
+      const fbLink = items[2];
+      const igLink = items[3];
+      return {
+        top: rect ? Math.round(rect.top) : 9999,
+        orbX,
+        orbMode,
+        orbPointsMix,
+        title,
+        hasPkg: text.includes("Studio & Doanh Nghiệp"),
+        hasZaloAria: (zaloBtn?.getAttribute("aria-label") || "").includes("0971 966 699"),
+        hasEmailHref: (emailLink?.getAttribute("href") || "").startsWith(
+          "mailto:minhquangvuxd@gmail.com"
+        ),
+        hasFbAria: fbLink?.getAttribute("aria-label") === "Facebook",
+        hasIgAria: igLink?.getAttribute("aria-label") === "Instagram",
+        itemCount: items.length,
+        singleRow: items.length === 4 && maxTop - minTop <= 4,
+        compactIcons:
+          items.length === 4 &&
+          rects.every((r) => r.width <= 72 && r.height <= 72),
+        allVisible: items.length === 4 && opacities.every((o) => o > 0.9),
+        uniformColors:
+          items.length === 4 &&
+          bgs.every((c) => c === bgs[0]) &&
+          bgImgs.every((img) => img === "none"),
+        formCount,
+      };
+    });
+    assert(
+      Math.abs(contactAudit.top) <= 8 &&
+        Math.abs(contactAudit.orbX) < 0.12 &&
+        contactAudit.orbMode === "glass" &&
+        contactAudit.orbPointsMix <= 0.001,
+      `Expected magnetic scroll to land on #contact with orb back at CENTER in glass mode (${JSON.stringify(contactAudit)})`
+    );
+    assert(
+      contactAudit.title === "Hãy liên hệ tôi" &&
+        contactAudit.hasPkg &&
+        contactAudit.hasZaloAria &&
+        contactAudit.hasEmailHref &&
+        contactAudit.hasFbAria &&
+        contactAudit.hasIgAria &&
+        contactAudit.singleRow &&
+        contactAudit.compactIcons &&
+        contactAudit.allVisible &&
+        contactAudit.uniformColors &&
+        contactAudit.formCount === 0,
+      `Expected "Hãy liên hệ tôi" contact stage with 1-row 4 uniform clear-glass icon buttons & 0 forms (${JSON.stringify(contactAudit)})`
+    );
+    await wsPage.screenshot({
+      path: path.join(SCREENSHOT_DIR, "web-service-contact-1440.png"),
+      fullPage: false,
+    });
+
+    assert(
+      wsConsoleErrors.length === 0 && wsPageErrors.length === 0,
+      `Runtime errors on /web-service/: ${[...wsConsoleErrors, ...wsPageErrors].join(" | ")}`
+    );
     await wsContext.close();
-    notes.push("Web Service '/web-service/services/' form & package pre-fill verified.");
+    notes.push(
+      "Web Service '/web-service/' split floating navbar, hero desc above CTAs, clear glass, particle mesh, 4-stage magnetic scroll & 'Hãy liên hệ tôi' stage verified."
+    );
 
     // 4. Reduced Motion Fallback Check on '/'
     console.log("4. Testing prefers-reduced-motion on '/'...");
@@ -743,6 +1292,8 @@ async function main() {
       "web-service",
       "web-service/work",
       "web-service/work/bau-chup-choet",
+      "web-service/work/apex-medicare-clinic",
+      "web-service/work/lumen-living-store",
       "web-service/services",
     ];
     for (const relDir of expectedRscAliasDirs) {
@@ -827,14 +1378,7 @@ async function main() {
 
     await navPage.goto(`${baseUrl}/web-service/`, { waitUntil: "networkidle" });
     await navPage
-      .locator('header nav[aria-label="Primary navigation"]')
-      .getByRole("link", { name: /^work$/i })
-      .click();
-    await navPage.waitForURL("**/web-service/work/", { timeout: 4000 });
-    await navPage.waitForLoadState("networkidle");
-
-    await navPage
-      .getByRole("link", { name: /read case study/i })
+      .getByRole("link", { name: /xem chi tiết dự án/i })
       .first()
       .click();
     await navPage.waitForURL("**/web-service/work/bau-chup-choet/", {
@@ -843,10 +1387,10 @@ async function main() {
     await navPage.waitForLoadState("networkidle");
 
     await navPage
-      .locator('header nav[aria-label="Primary navigation"]')
-      .getByRole("link", { name: /^services$/i })
+      .locator('header nav[aria-label="Điều hướng chính"]')
+      .getByRole("link", { name: /bảng giá/i })
       .click();
-    await navPage.waitForURL("**/web-service/services/", { timeout: 4000 });
+    await navPage.waitForURL("**/web-service/#pricing", { timeout: 4000 });
     await navPage.waitForLoadState("networkidle");
 
     // Direct nested route access + full browser refresh

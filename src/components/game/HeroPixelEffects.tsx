@@ -103,7 +103,7 @@ function PixelGlintStar({
  */
 export function RoleWithInvaders({ role }: { role: string }) {
   return (
-    <div className="inline-flex items-center justify-center gap-2.5 sm:gap-3.5">
+    <div className="inline-flex items-center justify-center gap-2 sm:gap-3.5">
       <span
         data-role-invader="left"
         aria-hidden="true"
@@ -119,7 +119,7 @@ export function RoleWithInvaders({ role }: { role: string }) {
 
       <p
         data-hero-role=""
-        className="font-display text-2xl leading-none font-bold tracking-wider text-[#00FF88] drop-shadow-[0_0_14px_rgba(0,255,136,0.48)] sm:text-4xl lg:text-[2.35rem] xl:text-[2.6rem]"
+        className="font-display text-[clamp(1.25rem,5.5vw,1.6rem)] leading-none font-bold tracking-wider text-[#00FF88] drop-shadow-[0_0_14px_rgba(0,255,136,0.48)] sm:text-4xl lg:text-[2.35rem] xl:text-[2.6rem]"
       >
         {role}
       </p>
@@ -145,11 +145,11 @@ export function RoleWithInvaders({ role }: { role: string }) {
  */
 export function SparkleNameHeading({ fullName }: { fullName: string }) {
   return (
-    <div className="relative inline-flex items-center justify-center px-3 py-0.5 sm:px-5">
+    <div className="relative inline-flex items-center justify-center px-4 py-0.5 sm:px-5">
       <span
         data-name-sparkle=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -left-2 opacity-90 drop-shadow-[0_0_8px_#00F0FF] sm:-left-3"
+        className="pointer-events-none absolute -top-2 -left-0.5 opacity-90 drop-shadow-[0_0_8px_#00F0FF] sm:-left-3"
       >
         <AnimatedPxlKitIcon icon={Twinkle} size={18} fps={6} />
       </span>
@@ -164,7 +164,7 @@ export function SparkleNameHeading({ fullName }: { fullName: string }) {
         color="#00F0FF"
         size={10}
         delay="380ms"
-        className="top-1/2 -left-1.5 -translate-y-1/2"
+        className="top-1/2 -left-0.5 -translate-y-1/2 sm:-left-1.5"
       />
       <PixelGlintStar
         color="#00FF88"
@@ -175,7 +175,7 @@ export function SparkleNameHeading({ fullName }: { fullName: string }) {
 
       <h1
         data-hero-name=""
-        className="hero-name-sparkle font-display text-4xl leading-[1.02] font-bold tracking-wide text-[#ECF4FF] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
+        className="hero-name-sparkle font-display text-[clamp(1.85rem,8.4vw,2.5rem)] leading-[1.04] font-bold tracking-wide text-[#ECF4FF] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
       >
         {fullName}
       </h1>
@@ -184,12 +184,12 @@ export function SparkleNameHeading({ fullName }: { fullName: string }) {
         color="#FFFFFF"
         size={10}
         delay="540ms"
-        className="top-1 -right-1"
+        className="top-1 -right-0.5 sm:-right-1"
       />
       <span
         data-name-sparkle=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-2 -bottom-1.5 opacity-90 drop-shadow-[0_0_8px_#FFE066] sm:-right-3"
+        className="pointer-events-none absolute -right-0.5 -bottom-1.5 opacity-90 drop-shadow-[0_0_8px_#FFE066] sm:-right-3"
       >
         <AnimatedPxlKitIcon icon={Twinkle} size={18} fps={5} />
       </span>

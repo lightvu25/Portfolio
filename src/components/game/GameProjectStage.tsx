@@ -10,6 +10,50 @@ import type { GameProject } from "@/content/games";
 import { GitHubAssetIcon } from "./AssetLinkIcons";
 import { useMagneticScroll } from "./MagneticScroller";
 
+function PixelFullscreenIcon() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        fill="currentColor"
+        d="M1 1h4v1H2v3H1V1zm6 0h4v4h-1V2H7V1zM1 7h1v3h3v1H1V7zm9 0h1v4H7v-1h3V7z"
+      />
+    </svg>
+  );
+}
+
+function PixelSoundIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path fill="currentColor" d="M1 4h2l3-2v8L3 8H1V4z" />
+      {muted ? (
+        <path
+          fill="currentColor"
+          d="M8 4h1v1h1V4h1v1h-1v2h1v1h-1V7H9v1H8V7h1V5H8V4z"
+        />
+      ) : (
+        <path
+          fill="currentColor"
+          d="M8 4h1v4H8V4zm2-2h1v8h-1V2z"
+        />
+      )}
+    </svg>
+  );
+}
+
 function PixelBullet({ color }: { color: string }) {
   return (
     <svg
@@ -84,11 +128,11 @@ export function GameProjectStage({
           "--game-accent": game.theme.accentHex,
         } as React.CSSProperties
       }
-      className="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between px-4 py-6 sm:px-8 sm:py-8 lg:h-[100dvh] lg:py-9 lg:pl-12 lg:pr-20 xl:pl-16 xl:pr-24"
+      className="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between px-3.5 pt-3.5 pb-4 sm:px-8 sm:py-7 lg:h-[100dvh] lg:py-9 lg:pl-12 lg:pr-20 xl:pl-16 xl:pr-24"
     >
       {/* Top Status Bar (padded right on desktop/mobile so [CRT: ON/OFF] never collides) */}
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="flex items-center justify-between gap-4 border-b border-white/15 pr-24 pb-2.5 font-mono text-xs tracking-wider text-retro-muted sm:pr-28">
+        <div className="flex items-center justify-between gap-4 border-b border-white/15 pr-20 pb-2 font-mono text-[11px] tracking-wider text-retro-muted sm:pr-28 sm:pb-2.5 sm:text-xs">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
@@ -98,7 +142,10 @@ export function GameProjectStage({
                 boxShadow: `0 0 8px ${game.theme.accentHex}`,
               }}
             />
-            <span className="text-retro-text">
+            <span className="text-retro-text sm:hidden">
+              PROJECT {game.index} / 0{totalGames}
+            </span>
+            <span className="hidden text-retro-text sm:inline">
               Game Projects // {game.index} — 0{totalGames}
             </span>
           </div>
@@ -108,17 +155,17 @@ export function GameProjectStage({
         </div>
       </div>
 
-      {/* Main Two-Column Showcase (Left: Title + Pixel-bullet Description + CTAs | Right: Video Demo + Thumbs) */}
-      <div className="mx-auto my-auto grid w-full max-w-[1440px] items-center gap-6 py-4 lg:grid-cols-12 lg:gap-10">
+      {/* Main Two-Column Showcase (Mobile/Tablet: Media TOP, Title + Description BELOW | Desktop: Alternating Left/Right) */}
+      <div className="mx-auto my-auto grid w-full max-w-[1440px] items-center gap-3.5 py-2.5 sm:gap-5 sm:py-4 lg:grid-cols-12 lg:gap-10">
         {/* INFO COLUMN: Title, Badges, Long Scrollable Bullet Description, Buttons */}
         <div
           data-stage-info
-          className={`flex min-h-0 min-w-0 flex-col justify-between space-y-4 lg:col-span-5 lg:max-h-[76dvh] ${
+          className={`order-2 flex min-h-0 min-w-0 flex-col justify-between space-y-2.5 sm:space-y-4 lg:col-span-5 lg:max-h-[76dvh] ${
             mediaOnLeft ? "lg:order-2" : "lg:order-1"
           }`}
         >
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-1.5 sm:gap-3">
+            <div className="order-3 flex flex-wrap items-center gap-1.5 sm:order-1 sm:gap-2">
               <PixelBadge tone={game.theme.pxlTone} size="sm">
                 {game.genre}
               </PixelBadge>
@@ -133,7 +180,7 @@ export function GameProjectStage({
             </div>
 
             <h2
-              className="font-display text-3xl leading-[1.02] font-bold tracking-wide text-white sm:text-4xl lg:text-5xl"
+              className="order-1 font-display text-2xl leading-[1.04] font-bold tracking-wide text-white sm:order-2 sm:text-4xl lg:text-5xl"
               style={{
                 textShadow: `0 0 18px ${game.theme.accentHex}55`,
               }}
@@ -142,7 +189,7 @@ export function GameProjectStage({
             </h2>
 
             <p
-              className="font-mono text-xs tracking-wider uppercase"
+              className="order-2 font-mono text-[11px] tracking-wider uppercase sm:order-3 sm:text-xs"
               style={{ color: game.theme.accentHex }}
             >
               {game.subtitle} — {game.role}
@@ -154,14 +201,14 @@ export function GameProjectStage({
             data-inner-scroll
             tabIndex={0}
             aria-label={`${game.title} feature breakdown`}
-            className="pixel-scrollbar max-h-[34dvh] space-y-3 overflow-y-auto border-l-2 bg-[#04060A]/65 py-2 pr-3 pl-4 backdrop-blur-xs lg:max-h-[42dvh]"
+            className="pixel-scrollbar max-h-[22dvh] space-y-2.5 overflow-y-auto border-l-2 bg-[#04060A]/65 py-2 pr-2.5 pl-3 backdrop-blur-xs sm:max-h-[30dvh] sm:space-y-3 sm:pr-3 sm:pl-4 lg:max-h-[42dvh]"
             style={{ borderColor: `${game.theme.accentHex}88` }}
           >
-            <p className="text-sm leading-relaxed text-[#D8E5FA] sm:text-[15px]">
+            <p className="text-[13px] leading-relaxed text-[#D8E5FA] sm:text-[15px]">
               {game.summary}
             </p>
 
-            <ul className="space-y-2.5 pt-1 text-xs leading-relaxed text-[#BACCE8] sm:text-sm">
+            <ul className="space-y-2 pt-0.5 text-xs leading-relaxed text-[#BACCE8] sm:space-y-2.5 sm:pt-1 sm:text-sm">
               {game.features.map((feat, fIdx) => {
                 const colonIdx = feat.indexOf(":");
                 const hasLead = colonIdx > 0 && colonIdx <= 36;
@@ -187,8 +234,14 @@ export function GameProjectStage({
           </div>
 
           {/* Action Buttons at bottom-left */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <PixelButton asChild tone={game.theme.pxlTone} variant="solid" size="md">
+          <div className="grid grid-cols-2 gap-2.5 pt-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pt-1">
+            <PixelButton
+              asChild
+              tone={game.theme.pxlTone}
+              variant="solid"
+              size="md"
+              className="w-full sm:w-auto"
+            >
               <a
                 href={game.liveUrl}
                 target="_blank"
@@ -199,7 +252,13 @@ export function GameProjectStage({
               </a>
             </PixelButton>
 
-            <PixelButton asChild tone="neutral" variant="outline" size="md">
+            <PixelButton
+              asChild
+              tone="neutral"
+              variant="outline"
+              size="md"
+              className="w-full sm:w-auto"
+            >
               <a
                 href={game.sourceUrl}
                 target="_blank"
@@ -217,7 +276,7 @@ export function GameProjectStage({
         {/* MEDIA COLUMN: Gameplay Video Monitor + Bottom Thumbnail Strip */}
         <div
           data-stage-media
-          className={`flex min-w-0 flex-col gap-3 lg:col-span-7 ${
+          className={`order-1 flex min-w-0 flex-col gap-2 sm:gap-3 lg:col-span-7 ${
             mediaOnLeft ? "lg:order-1" : "lg:order-2"
           }`}
         >
@@ -230,7 +289,7 @@ export function GameProjectStage({
             }}
           >
             {/* Clean Top Monitor Bezel Bar (never covers gameplay footage) */}
-            <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#070B14] px-3 py-1.5 font-mono text-[10px] text-white">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#070B14] px-2.5 py-1 font-mono text-[10px] text-white sm:px-3 sm:py-1.5">
               <span className="flex items-center gap-1.5 truncate">
                 <span aria-hidden="true" className="inline-flex">
                   <PxlKitIcon icon={Play} size={11} />
@@ -243,18 +302,25 @@ export function GameProjectStage({
                   <button
                     type="button"
                     onClick={() => setMuted((m) => !m)}
-                    className="border border-white/25 bg-[#04060A] px-2 py-0.5 tracking-wider text-white hover:border-white"
+                    aria-label={muted ? "Unmute gameplay video" : "Mute gameplay video"}
+                    title={muted ? "Unmute" : "Mute"}
+                    className="inline-flex items-center gap-1.5 border border-white/25 bg-[#04060A] px-2 py-0.5 tracking-wider text-white hover:border-white"
                   >
-                    {muted ? "SOUND: OFF" : "SOUND: ON"}
+                    <PixelSoundIcon muted={muted} />
+                    <span className="hidden sm:inline">
+                      {muted ? "SOUND: OFF" : "SOUND: ON"}
+                    </span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={handleFullscreen}
                   aria-label="Toggle fullscreen"
-                  className="border border-white/25 bg-[#04060A] px-2 py-0.5 tracking-wider text-white hover:border-white"
+                  title="Fullscreen"
+                  className="inline-flex items-center gap-1.5 border border-white/25 bg-[#04060A] px-2 py-0.5 tracking-wider text-white hover:border-white"
                 >
-                  FULLSCREEN
+                  <PixelFullscreenIcon />
+                  <span className="hidden sm:inline">FULLSCREEN</span>
                 </button>
               </div>
             </div>
@@ -283,7 +349,7 @@ export function GameProjectStage({
             </div>
 
             {/* Bottom caption bar */}
-            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#070B14] px-3 py-1.5 font-mono text-[11px] text-retro-muted">
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#070B14] px-2.5 py-1 font-mono text-[10px] text-retro-muted sm:px-3 sm:py-1.5 sm:text-[11px]">
               <span className="truncate">{activeMedia?.caption}</span>
               <span style={{ color: game.theme.accentHex }}>
                 {mediaIdx + 1}/{game.media.length}
@@ -291,11 +357,11 @@ export function GameProjectStage({
             </div>
           </div>
 
-          {/* Bottom Thumbnail Strip (matches reference image) */}
+          {/* Bottom Thumbnail Strip (3-column compact grid on mobile, horizontal strip on sm+) */}
           <div
             role="group"
             aria-label={`Select gameplay video or screenshot for ${game.title}`}
-            className="flex items-center gap-2.5 overflow-x-auto pb-1"
+            className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2.5 sm:overflow-x-auto sm:pb-1"
           >
             {game.media.map((item, idx) => {
               const selected = idx === mediaIdx;
@@ -305,7 +371,8 @@ export function GameProjectStage({
                   type="button"
                   onClick={() => setMediaIdx(idx)}
                   aria-pressed={selected}
-                  className="group relative flex w-28 shrink-0 flex-col overflow-hidden border-2 bg-[#060910] text-left transition-transform hover:-translate-y-0.5 sm:w-40"
+                  aria-label={item.label}
+                  className="group relative flex w-full flex-col overflow-hidden border-2 bg-[#060910] text-left transition-transform hover:-translate-y-0.5 sm:w-40 sm:shrink-0"
                   style={{
                     borderColor: selected
                       ? game.theme.accentHex
@@ -324,7 +391,7 @@ export function GameProjectStage({
                     />
                   </div>
                   <span
-                    className="truncate px-1.5 py-0.5 font-mono text-[10px]"
+                    className="hidden truncate px-1.5 py-0.5 font-mono text-[10px] sm:block"
                     style={{
                       color: selected ? game.theme.accentHex : "#94A3B8",
                     }}
@@ -339,7 +406,7 @@ export function GameProjectStage({
       </div>
 
       {/* Bottom margin spacer for clean vertical centering */}
-      <div className="mx-auto flex w-full max-w-[1440px] justify-between font-mono text-[10px] text-white/35">
+      <div className="mx-auto hidden w-full max-w-[1440px] justify-between font-mono text-[10px] text-white/35 sm:flex">
         <span>PIXEL STAGE // {game.id.toUpperCase()}</span>
         <span>SCROLL FOR NEXT</span>
       </div>

@@ -80,9 +80,9 @@ export function GameHero({
       className="relative z-10 flex min-h-[100dvh] w-full flex-col overflow-hidden bg-[#04060A] lg:h-[100dvh]"
     >
       {/* ── TOP 50%: FULL-WIDTH 3D ASCII "QUANG" STAGE ── */}
-      <div className="relative h-[28dvh] w-full shrink-0 sm:h-[40dvh] lg:h-[50dvh]">
+      <div className="relative h-[38dvh] w-full shrink-0 sm:h-[44dvh] lg:h-[50dvh]">
         <HeroSpaceBackdrop />
-        <div className="relative z-10 h-full w-full">
+        <div className="relative z-10 h-full w-full pb-16 sm:pb-14 lg:pb-0">
           <AsciiQuangStage onWebglState={onWebglState} />
         </div>
       </div>
@@ -94,13 +94,13 @@ export function GameHero({
       />
 
       {/* ── BOTTOM 50%: AVATAR + 6 SYMMETRIC BUTTONS ON AVATAR ROW, TITLE BELOW ── */}
-      <div className="relative z-20 flex flex-1 flex-col justify-between bg-[#060911]/95 px-3.5 pt-0 pb-3 sm:px-6 sm:pb-4 lg:px-10 lg:pb-5">
+      <div className="relative z-20 flex flex-1 flex-col justify-between bg-[#060911]/95 px-3.5 pt-0 pb-5 sm:px-6 sm:pb-5 lg:px-10 lg:pb-5">
         <HeroIntroPixelBackdrop />
 
-        <div className="relative z-20 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-1 content-evenly gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-center lg:gap-x-8 lg:gap-y-2">
-          {/* 1. Centered Pixel-Bordered Avatar straddling the 50% horizon line (Row 1, Center) */}
+        <div className="relative z-20 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-2 content-start gap-x-2 gap-y-0 sm:grid-cols-1 sm:gap-x-0 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:content-normal lg:items-center lg:gap-x-8 lg:gap-y-2">
+          {/* 1. Centered Pixel-Bordered Avatar straddling the horizon line (Row 1, Center) */}
           <div
-            className="hero-avatar-stage relative z-30 order-1 flex flex-col items-center lg:col-start-2 lg:row-start-1"
+            className="hero-avatar-stage relative z-30 order-1 col-span-2 flex flex-col items-center sm:col-span-1 lg:col-start-2 lg:row-start-1"
             style={
               {
                 "--ava-size-mobile": `${avatarConfig.mobileSizePx}px`,
@@ -138,26 +138,27 @@ export function GameHero({
           {/* 2. Left 3 Action Buttons — aligned on the Avatar row on desktop (Row 1, Left) */}
           <div
             data-hero-links-left=""
-            className="order-3 flex w-full items-center lg:col-start-1 lg:row-start-1 lg:max-w-[460px] lg:justify-self-end"
+            className="order-3 col-span-1 mt-7 flex items-center justify-self-end sm:col-span-1 sm:mt-6 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-1 lg:row-start-1 lg:mt-0 lg:max-w-[460px] lg:justify-self-end"
           >
-            <div className="grid w-full grid-cols-3 gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-3">
               <PixelButton
                 asChild
                 tone="cyan"
                 variant="soft"
                 size="md"
-                className="hero-action-btn hero-action-cyan w-full font-semibold tracking-wide"
+                className="hero-action-btn hero-action-cyan font-semibold tracking-wide sm:w-full"
               >
                 <a
                   href={gameProfile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook (opens GitHub)"
+                  title="Facebook"
                 >
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <FacebookAssetIcon size={18} />
+                    <FacebookAssetIcon size={20} />
                   </span>
-                  <span>FB</span>
+                  <span className="sr-only sm:not-sr-only">FB</span>
                 </a>
               </PixelButton>
 
@@ -166,18 +167,19 @@ export function GameHero({
                 tone="cyan"
                 variant="soft"
                 size="md"
-                className="hero-action-btn hero-action-cyan w-full font-semibold tracking-wide"
+                className="hero-action-btn hero-action-cyan font-semibold tracking-wide sm:w-full"
               >
                 <a
                   href={gameProfile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn (opens GitHub)"
+                  title="LinkedIn"
                 >
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <LinkedInAssetIcon size={18} />
+                    <LinkedInAssetIcon size={20} />
                   </span>
-                  <span>LinkedIn</span>
+                  <span className="sr-only sm:not-sr-only">LinkedIn</span>
                 </a>
               </PixelButton>
 
@@ -186,18 +188,19 @@ export function GameHero({
                 tone="green"
                 variant="solid"
                 size="md"
-                className="hero-action-btn hero-action-green w-full font-bold tracking-wide"
+                className="hero-action-btn hero-action-green font-bold tracking-wide sm:w-full"
               >
                 <a
                   href={gameProfile.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
+                  title="GitHub"
                 >
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <GitHubAssetIcon size={18} />
+                    <GitHubAssetIcon size={20} />
                   </span>
-                  <span>GitHub</span>
+                  <span className="sr-only sm:not-sr-only">GitHub</span>
                 </a>
               </PixelButton>
             </div>
@@ -206,23 +209,27 @@ export function GameHero({
           {/* 3. Right 3 Action Buttons — aligned on the Avatar row on desktop (Row 1, Right) */}
           <div
             data-hero-links-right=""
-            className="order-4 flex w-full items-center lg:col-start-3 lg:row-start-1 lg:max-w-[460px] lg:justify-self-start"
+            className="order-4 col-span-1 mt-7 flex items-center justify-self-start sm:col-span-1 sm:mt-3 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:max-w-[460px] lg:justify-self-start"
           >
-            <div className="grid w-full grid-cols-3 gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-3">
               <PixelButton
                 type="button"
                 tone="pink"
                 variant="soft"
                 size="md"
-                className="hero-action-btn hero-action-pink w-full font-semibold tracking-wide"
+                aria-label={copiedKey === "zalo" ? "Zalo copied" : "Zalo"}
+                title="Copy Zalo"
+                className="hero-action-btn hero-action-pink font-semibold tracking-wide sm:w-full"
                 iconLeft={
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <ZaloAssetIcon size={18} />
+                    <ZaloAssetIcon size={20} />
                   </span>
                 }
                 onClick={() => void handleCopy("zalo", gameProfile.zaloValue)}
               >
-                {copiedKey === "zalo" ? "Copied!" : "Zalo"}
+                <span className="sr-only sm:not-sr-only">
+                  {copiedKey === "zalo" ? "Copied!" : "Zalo"}
+                </span>
               </PixelButton>
 
               <PixelButton
@@ -230,15 +237,19 @@ export function GameHero({
                 tone="gold"
                 variant="soft"
                 size="md"
-                className="hero-action-btn hero-action-gold w-full font-semibold tracking-wide"
+                aria-label={copiedKey === "email" ? "Email copied" : "Email"}
+                title="Copy Email"
+                className="hero-action-btn hero-action-gold font-semibold tracking-wide sm:w-full"
                 iconLeft={
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <EmailAssetIcon size={18} />
+                    <EmailAssetIcon size={20} color="#FFD166" />
                   </span>
                 }
                 onClick={() => void handleCopy("email", gameProfile.emailValue)}
               >
-                {copiedKey === "email" ? "Copied!" : "Email"}
+                <span className="sr-only sm:not-sr-only">
+                  {copiedKey === "email" ? "Copied!" : "Email"}
+                </span>
               </PixelButton>
 
               <PixelButton
@@ -246,25 +257,26 @@ export function GameHero({
                 tone="green"
                 variant="outline"
                 size="md"
-                className="hero-action-btn hero-action-mint w-full font-semibold tracking-wide"
+                className="hero-action-btn hero-action-mint font-semibold tracking-wide sm:w-full"
               >
                 <a
                   href={resolvedCvUrl}
                   download={resolvedCvFileName}
                   type="application/pdf"
                   aria-label="Download Vũ Minh Quang's CV"
+                  title="Download CV"
                 >
                   <span aria-hidden="true" className="inline-flex shrink-0">
-                    <CvFileAssetIcon size={18} />
+                    <CvFileAssetIcon size={20} color="#6EFFB8" />
                   </span>
-                  <span>CV</span>
+                  <span className="sr-only sm:not-sr-only">CV</span>
                 </a>
               </PixelButton>
             </div>
           </div>
 
           {/* 4. Centered Name & Role Stack tucked close beneath the Avatar + Buttons row */}
-          <div className="order-2 flex flex-col items-center justify-center space-y-2 text-center sm:space-y-2.5 lg:col-span-3 lg:row-start-2 lg:self-start lg:pt-2">
+          <div className="order-2 col-span-2 mt-5 flex flex-col items-center justify-center space-y-1.5 text-center sm:col-span-1 sm:mt-6 sm:space-y-2.5 lg:col-span-3 lg:row-start-2 lg:mt-0 lg:self-start lg:pt-2">
             <SparkleNameHeading fullName={gameProfile.fullName} />
 
             <RoleWithInvaders role={gameProfile.role} />
@@ -272,7 +284,7 @@ export function GameHero({
         </div>
 
         {/* Bottom Magnetic Scroll Prompt */}
-        <div className="relative z-10 mt-2 flex justify-center">
+        <div className="relative z-10 mt-auto flex justify-center pt-5 sm:mt-2 sm:pt-0">
           <button
             type="button"
             onClick={() => goToSection(1)}

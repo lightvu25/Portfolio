@@ -48,8 +48,8 @@ export const gameProfile: GameProfileConfig = {
   avatarSrc: "/asset/avatar/ava.jpg",
   avatarAlt: "Portrait of Vũ Minh Quang — Game Developer",
   avatarConfig: {
-    mobileSizePx: 96,
-    tabletSizePx: 120,
+    mobileSizePx: 148,
+    tabletSizePx: 176,
     desktopSizePx: 240,
     zoom: 1.22,
     objectPosition: "50% 20%",

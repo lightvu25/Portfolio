@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7FAFF"/>
+      <stop offset="55%" stop-color="#EBF4FF"/>
+      <stop offset="100%" stop-color="#DCEBFF"/>
+    </linearGradient>
+    <linearGradient id="accent2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg2)"/>
+
+  <!-- Main Glass Frame -->
+  <rect x="64" y="56" width="1072" height="688" rx="28" fill="#FFFFFF" fill-opacity="0.88" stroke="#1D4ED8" stroke-opacity="0.15" stroke-width="1.5"/>
+
+  <!-- Top Navigation Bar -->
+  <rect x="108" y="92" width="984" height="54" rx="27" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <rect x="128" y="106" width="26" height="26" rx="8" fill="url(#accent2)"/>
+  <path d="M141 113v12M135 119h12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="166" y="124" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="700" font-size="15">Apex MediCare Clinic</text>
+  <text x="510" y="124" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Chuyên khoa</text>
+  <text x="622" y="124" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Đội ngũ bác sĩ</text>
+  <text x="748" y="124" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Bảng giá</text>
+  <rect x="936" y="103" width="140" height="32" rx="16" fill="url(#accent2)"/>
+  <text x="962" y="124" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="600" font-size="12">Đặt lịch khám</text>
+
+  <!-- Hero Content Left -->
+  <rect x="108" y="186" width="224" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="128" y="205" fill="#1D4ED8" font-family="monospace" font-weight="600" font-size="11">DOANH NGHIỆP &amp; PHÒNG KHÁM</text>
+
+  <text x="108" y="262" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="700" font-size="40" letter-spacing="-0.8">Chăm sóc sức khỏe</text>
+  <text x="108" y="308" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="40" letter-spacing="-0.8">chuẩn mực &amp; minh bạch.</text>
+  <text x="108" y="348" fill="#475569" font-family="system-ui, sans-serif" font-size="17">Tra cứu chuyên khoa, chi phí niêm yết và đặt hẹn bác sĩ</text>
+  <text x="108" y="374" fill="#475569" font-family="system-ui, sans-serif" font-size="17">chuyên môn chỉ trong 60 giây trên mọi thiết bị.</text>
+
+  <!-- 3 Trust Metric Cards -->
+  <rect x="108" y="410" width="146" height="92" rx="18" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <text x="130" y="450" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="26">15+</text>
+  <text x="130" y="478" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="12">Chuyên khoa sâu</text>
+
+  <rect x="268" y="410" width="146" height="92" rx="18" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <text x="290" y="450" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="26">99.4%</text>
+  <text x="290" y="478" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="12">Khách hài lòng</text>
+
+  <rect x="428" y="410" width="146" height="92" rx="18" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <text x="450" y="450" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="26">24/7</text>
+  <text x="450" y="478" fill="#475569" font-family="system-ui, sans-serif" font-weight="600" font-size="12">Đặt hẹn trực tuyến</text>
+
+  <!-- Service Fee Transparency Strip -->
+  <rect x="108" y="524" width="466" height="172" rx="22" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="136" y="562" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="700" font-size="15">Gói khám tổng quát tiêu biểu</text>
+  <rect x="136" y="582" width="410" height="42" rx="12" fill="#FFFFFF"/>
+  <text x="154" y="608" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Khám Nội Tổng Quát &amp; Xét Nghiệm Cơ Bản</text>
+  <text x="448" y="608" fill="#1D4ED8" font-family="monospace" font-weight="700" font-size="13">1.450.000đ</text>
+  <rect x="136" y="634" width="410" height="42" rx="12" fill="#FFFFFF"/>
+  <text x="154" y="660" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Tầm Soát Chuyên Sâu Tim Mạch</text>
+  <text x="448" y="660" fill="#1D4ED8" font-family="monospace" font-weight="700" font-size="13">2.900.000đ</text>
+
+  <!-- Right Doctor Schedule Glass Panel -->
+  <rect x="614" y="186" width="478" height="510" rx="26" fill="#F8FBFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="648" y="228" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="700" font-size="17">Đặt lịch hẹn chuyên gia</text>
+  <rect x="952" y="208" width="106" height="26" rx="13" fill="#DCFCE7"/>
+  <text x="968" y="225" fill="#047857" font-family="monospace" font-weight="700" font-size="11">Xác nhận ngay</text>
+
+  <!-- Specialist Card -->
+  <rect x="648" y="252" width="410" height="92" rx="18" fill="#FFFFFF" stroke="#DBEAFE"/>
+  <circle cx="696" cy="298" r="28" fill="#DBEAFE"/>
+  <circle cx="696" cy="290" r="10" fill="#3B82F6"/>
+  <path d="M676 318c5-11 12-16 20-16s15 5 20 16" fill="#3B82F6"/>
+  <text x="738" y="292" fill="#0B1528" font-family="system-ui, sans-serif" font-weight="700" font-size="15">TS. BS. Nguyễn Hoàng Minh</text>
+  <text x="738" y="314" fill="#475569" font-family="system-ui, sans-serif" font-size="13">Trưởng khoa Nội Tổng Quát · 18 năm kinh nghiệm</text>
+
+  <!-- Department & Date Selectors -->
+  <text x="648" y="378" fill="#334155" font-family="system-ui, sans-serif" font-weight="600" font-size="13">Chọn khung giờ khám (Thứ Năm, 28/11)</text>
+  <rect x="648" y="396" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="684" y="423" fill="#334155" font-family="monospace" font-size="13">08:30 SA</text>
+  <rect x="790" y="396" width="126" height="44" rx="12" fill="url(#accent2)"/>
+  <text x="826" y="423" fill="#FFFFFF" font-family="monospace" font-weight="700" font-size="13">09:30 SA</text>
+  <rect x="932" y="396" width="126" height="44" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="968" y="423" fill="#334155" font-family="monospace" font-size="13">14:00 CH</text>
+
+  <rect x="648" y="458" width="410" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="668" y="486" fill="#334155" font-family="system-ui, sans-serif" font-size="13">Họ tên bệnh nhân: Trần Thu Hà · 0912 xxx 889</text>
+
+  <rect x="648" y="518" width="410" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="668" y="546" fill="#64748B" font-family="system-ui, sans-serif" font-size="13">Triệu chứng hoặc nhu cầu tư vấn ban đầu...</text>
+
+  <rect x="648" y="588" width="410" height="50" rx="25" fill="url(#accent2)"/>
+  <text x="762" y="619" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Hoàn tất đăng ký lịch khám →</text>
+
+  <text x="720" y="668" fill="#64748B" font-family="system-ui, sans-serif" font-size="12">Bảo mật hồ sơ y tế · Nhắc lịch tự động qua Zalo / SMS</text>
+</svg>

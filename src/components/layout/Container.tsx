@@ -13,7 +13,7 @@ export function Container({
 }: ContainerProps) {
   return (
     <Component
-      className={`mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 ${className}`.trim()}
+      className={`mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8 xl:px-10 ${className}`.trim()}
     >
       {children}
     </Component>

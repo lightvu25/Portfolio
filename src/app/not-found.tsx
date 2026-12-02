@@ -1,24 +1,20 @@
 import { Container } from "@/components/layout/Container";
-import { PixelCluster } from "@/components/pixel/PixelCluster";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export default function NotFound() {
   return (
-    <div className="web-service-root min-h-screen bg-paper text-ink">
-      <section className="py-24 sm:py-32">
-        <Container className="max-w-2xl space-y-6 text-left">
-          <div className="flex items-center gap-3">
-            <span className="border border-ink bg-ink px-2 py-0.5 font-pixel text-xs text-paper">
-              404
-            </span>
-            <PixelCluster variant="spark" />
-          </div>
+    <div className="web-service-root flex min-h-screen items-center bg-paper py-20 text-ink">
+      <Container className="max-w-2xl">
+        <div className="ws-glass-card space-y-6 rounded-3xl p-8 sm:p-10">
+          <span className="ws-glass-pill inline-flex rounded-full px-3.5 py-1 font-mono text-xs font-semibold text-accent">
+            404 · NOT FOUND
+          </span>
           <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
             This page could not be found.
           </h1>
           <p className="text-base leading-relaxed text-ink-muted">
-            The link may have moved or the URL may contain a typo. Head back to
-            the Game Portfolio or explore Web Development Services.
+            Liên kết có thể đã thay đổi hoặc nhập sai đường dẫn. Bạn có thể quay về
+            Game Portfolio hoặc trang Thiết kế &amp; Phát triển Web bên dưới.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <ButtonLink href="/" variant="primary" icon="arrow-right">
@@ -28,8 +24,8 @@ export default function NotFound() {
               Web Services
             </ButtonLink>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Container>
     </div>
   );
 }

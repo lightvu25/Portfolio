@@ -3,6 +3,7 @@ import React from "react";
 interface IconProps {
   size?: number;
   className?: string;
+  color?: string;
 }
 
 export function FacebookAssetIcon({ size = 15, className }: IconProps) {
@@ -62,13 +63,13 @@ export function GitHubAssetIcon({ size = 15, className }: IconProps) {
   );
 }
 
-export function EmailAssetIcon({ size = 15, className }: IconProps) {
+export function EmailAssetIcon({ size = 15, className, color }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 1920 1920"
-      fill="#3276c3"
+      fill={color ?? "#3276c3"}
       aria-hidden="true"
       className={className}
     >
@@ -80,7 +81,7 @@ export function EmailAssetIcon({ size = 15, className }: IconProps) {
   );
 }
 
-export function CvFileAssetIcon({ size = 15, className }: IconProps) {
+export function CvFileAssetIcon({ size = 15, className, color }: IconProps) {
   return (
     <svg
       width={size}
@@ -92,11 +93,49 @@ export function CvFileAssetIcon({ size = 15, className }: IconProps) {
     >
       <path
         d="M13 3H8.2C7.0799 3 6.51984 3 6.09202 3.21799C5.71569 3.40973 5.40973 3.71569 5.21799 4.09202C5 4.51984 5 5.0799 5 6.2V17.8C5 18.9201 5 19.4802 5.21799 19.908C5.40973 20.2843 5.71569 20.5903 6.09202 20.782C6.51984 21 7.0799 21 8.2 21H15.8C16.9201 21 17.4802 21 17.908 20.782C18.2843 20.5903 18.5903 20.2843 18.782 19.908C19 19.4802 19 18.9201 19 17.8V9M13 3L19 9M13 3V7.4C13 7.96005 13 8.24008 13.109 8.45399C13.2049 8.64215 13.3578 8.79513 13.546 8.89101C13.7599 9 14.0399 9 14.6 9H19M8.12695 21C8.571 19.2748 10.1371 18 12.0009 18C13.8648 18 15.4309 19.2748 15.8749 21M13 14C13 14.5523 12.5523 15 12 15C11.4477 15 11 14.5523 11 14C11 13.4477 11.4477 13 12 13C12.5523 13 13 13.4477 13 14Z"
-        stroke="#3276c3"
+        stroke={color ?? "#3276c3"}
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+export function InstagramAssetIcon({ size = 15, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <linearGradient id="ig-glass-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F58529" />
+          <stop offset="50%" stopColor="#DD2A7B" />
+          <stop offset="100%" stopColor="#8134AF" />
+        </linearGradient>
+      </defs>
+      <rect
+        x="2.5"
+        y="2.5"
+        width="19"
+        height="19"
+        rx="5.5"
+        stroke="url(#ig-glass-grad)"
+        strokeWidth="2.1"
+      />
+      <circle
+        cx="12"
+        cy="12"
+        r="4.4"
+        stroke="url(#ig-glass-grad)"
+        strokeWidth="2.1"
+      />
+      <circle cx="17.4" cy="6.6" r="1.35" fill="#DD2A7B" />
     </svg>
   );
 }

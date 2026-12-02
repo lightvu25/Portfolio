@@ -2,8 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
-import { PixelIcon } from "@/components/pixel/PixelIcon";
-import { PlaceholderText } from "@/components/ui/PlaceholderText";
 import { serviceCategories } from "@/content/services";
 import { siteConfig } from "@/content/site";
 import type { WebsiteType } from "@/types/content";
@@ -36,8 +34,12 @@ export function InquiryForm() {
   const formId = useId();
   const [values, setValues] = useState<InquiryFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<InquiryFieldErrors>({});
-  const [touched, setTouched] = useState<Partial<Record<keyof InquiryFormValues, boolean>>>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "demo" | "error">("idle");
+  const [touched, setTouched] = useState<
+    Partial<Record<keyof InquiryFormValues, boolean>>
+  >({});
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "sent" | "demo" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [selectedPackageHint, setSelectedPackageHint] = useState<string>("");
   const [copied, setCopied] = useState(false);
@@ -47,7 +49,6 @@ export function InquiryForm() {
 
   const isConfigured = Boolean(siteConfig.inquiryEndpoint);
 
-  // Listen for package selection events from `/services` pricing cards
   useEffect(() => {
     const onPreset = (event: Event) => {
       const custom = event as CustomEvent<PresetInquiryDetail>;
@@ -98,7 +99,9 @@ export function InquiryForm() {
       description: true,
     });
 
-    const errorKeys = Object.keys(validationErrors) as (keyof InquiryFormValues)[];
+    const errorKeys = Object.keys(
+      validationErrors
+    ) as (keyof InquiryFormValues)[];
     if (errorKeys.length > 0) {
       const firstField = errorKeys[0];
       const target = formRef.current?.querySelector<HTMLElement>(
@@ -146,9 +149,8 @@ export function InquiryForm() {
   };
 
   const inputBase =
-    "w-full min-h-11 border bg-paper px-3.5 py-2.5 text-sm sm:text-base text-ink placeholder:text-ink-subtle transition-colors";
-  const inputNormal = "border-line-strong hover:border-ink focus:border-accent";
-  const inputError = "border-danger bg-danger-bg/40";
+    "ws-glass-input w-full min-h-11 rounded-xl px-4 py-2.5 text-sm sm:text-[15px] text-ink placeholder:text-ink-subtle";
+  const inputError = "!border-danger !bg-danger-bg/60";
 
   const errorCount = Object.values(errors).filter(Boolean).length;
 
@@ -159,27 +161,25 @@ export function InquiryForm() {
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="border border-success bg-success-bg p-6 sm:p-8 space-y-4"
+        className="ws-glass-card space-y-4 rounded-3xl p-6 sm:p-8"
       >
-        <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-success">
-          <PixelIcon name="check" size={16} />
-          <span>Inquiry Delivered</span>
+        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-success">
+          <span>Đã gửi yêu cầu thành công</span>
         </div>
         <h3 className="font-display text-2xl font-semibold text-ink">
-          Thank you, {values.name.trim()}. Your project details have been received.
+          Cảm ơn {values.name.trim()}, thông tin dự án đã được ghi nhận.
         </h3>
         <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-          I review every inquiry personally and typically reply within{" "}
-          <PlaceholderText text={siteConfig.responseWindow} compact /> with
-          initial thoughts or clarifying questions.
+          Mình sẽ xem kỹ nhu cầu của bạn và phản hồi {siteConfig.responseWindow}{" "}
+          kèm định hướng giao diện &amp; báo giá chi tiết.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={handleReset}
-            className="pixel-btn pixel-btn-secondary inline-flex min-h-11 items-center gap-2 border border-ink bg-paper-card px-4 py-2 font-mono text-xs font-medium text-ink"
+            className="ws-glass-btn ws-glass-btn-secondary inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-sm font-semibold"
           >
-            Send another inquiry
+            Gửi yêu cầu khác
           </button>
         </div>
       </div>
@@ -192,47 +192,33 @@ export function InquiryForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-busy={status === "submitting"}
-      className="border border-ink bg-paper-card p-5 sm:p-7 lg:p-8 space-y-6"
+      className="ws-glass-card space-y-5 rounded-3xl p-5 sm:p-7 lg:p-8"
     >
-      {/* Environment transparency banner when no backend endpoint is configured */}
-      {!isConfigured && (
-        <div className="flex items-start gap-2.5 border border-dashed border-demo/60 bg-demo-bg px-3.5 py-2.5 font-mono text-xs text-demo">
-          <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 bg-pixel" />
-          <p>
-            <strong>Development / Demo Mode:</strong> Form validation is live,
-            and no backend endpoint (<code className="font-semibold">NEXT_PUBLIC_INQUIRY_ENDPOINT</code>)
-            is configured yet. Submitting previews your formatted brief without
-            discarding it silently.
-          </p>
-        </div>
-      )}
-
       {selectedPackageHint && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border border-accent/40 bg-accent-soft px-3.5 py-2 font-mono text-xs text-accent">
-          <span>Selected package context: {selectedPackageHint}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-accent/25 bg-accent/8 px-4 py-2.5 text-xs font-semibold text-accent sm:text-sm">
+          <span>Gói đang chọn: {selectedPackageHint}</span>
           <button
             type="button"
             onClick={() => setSelectedPackageHint("")}
             className="underline underline-offset-2 hover:text-ink"
           >
-            Clear
+            Bỏ chọn
           </button>
         </div>
       )}
 
-      {/* Accessible validation error summary */}
       {errorCount > 0 && (
         <div
           role="alert"
-          className="border border-danger bg-danger-bg px-4 py-3 text-sm text-danger"
+          className="rounded-2xl border border-danger/35 bg-danger-bg px-4 py-3 text-sm font-medium text-danger"
         >
-          Please check {errorCount === 1 ? "the highlighted field" : `the ${errorCount} highlighted fields`} below before continuing.
+          Vui lòng kiểm tra lại {errorCount} trường thông tin được đánh dấu bên dưới.
         </div>
       )}
 
-      {/* Honeypot anti-spam trap (hidden from visual and screen-reader users) */}
+      {/* Honeypot */}
       <div aria-hidden="true" className="hidden">
-        <label htmlFor={`${formId}-trap`}>Leave this field blank</label>
+        <label htmlFor={`${formId}-trap`}>Leave blank</label>
         <input
           id={`${formId}-trap`}
           name="botTrap"
@@ -245,13 +231,13 @@ export function InquiryForm() {
       </div>
 
       {/* Row 1: Name + Email */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-name`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Your Name <span className="text-danger">*</span>
+            Họ và tên <span className="text-danger">*</span>
           </label>
           <input
             id={`${formId}-name`}
@@ -263,26 +249,20 @@ export function InquiryForm() {
             onChange={(e) => updateField("name", e.target.value)}
             onBlur={() => handleBlur("name")}
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? `${formId}-name-err` : undefined}
-            placeholder="e.g. Minh Tran"
-            className={`${inputBase} ${errors.name ? inputError : inputNormal}`}
+            placeholder="Ví dụ: Nguyễn Minh Anh"
+            className={`${inputBase} ${errors.name ? inputError : ""}`}
           />
           {errors.name && (
-            <p
-              id={`${formId}-name-err`}
-              className="font-mono text-xs text-danger"
-            >
-              {errors.name}
-            </p>
+            <p className="text-xs font-medium text-danger">{errors.name}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-email`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Email Address <span className="text-danger">*</span>
+            Email liên hệ <span className="text-danger">*</span>
           </label>
           <input
             id={`${formId}-email`}
@@ -294,30 +274,24 @@ export function InquiryForm() {
             onChange={(e) => updateField("email", e.target.value)}
             onBlur={() => handleBlur("email")}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? `${formId}-email-err` : undefined}
-            placeholder="you@company.com"
-            className={`${inputBase} ${errors.email ? inputError : inputNormal}`}
+            placeholder="ban@congty.vn"
+            className={`${inputBase} ${errors.email ? inputError : ""}`}
           />
           {errors.email && (
-            <p
-              id={`${formId}-email-err`}
-              className="font-mono text-xs text-danger"
-            >
-              {errors.email}
-            </p>
+            <p className="text-xs font-medium text-danger">{errors.email}</p>
           )}
         </div>
       </div>
 
-      {/* Row 2: Business/Project Name + Website Type */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      {/* Row 2: Business + Website Type */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-business`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Business or Project Name{" "}
-            <span className="font-normal text-ink-subtle">(optional)</span>
+            Thương hiệu / Doanh nghiệp{" "}
+            <span className="font-normal text-ink-subtle">(tùy chọn)</span>
           </label>
           <input
             id={`${formId}-business`}
@@ -326,17 +300,17 @@ export function InquiryForm() {
             autoComplete="organization"
             value={values.businessName}
             onChange={(e) => updateField("businessName", e.target.value)}
-            placeholder="Studio, shop, or brand name"
-            className={`${inputBase} ${inputNormal}`}
+            placeholder="Tên studio, cửa hàng hoặc công ty"
+            className={inputBase}
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-type`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Website Type <span className="text-danger">*</span>
+            Loại website cần làm <span className="text-danger">*</span>
           </label>
           <select
             id={`${formId}-type`}
@@ -348,14 +322,9 @@ export function InquiryForm() {
             }
             onBlur={() => handleBlur("websiteType")}
             aria-invalid={Boolean(errors.websiteType)}
-            aria-describedby={
-              errors.websiteType ? `${formId}-type-err` : undefined
-            }
-            className={`${inputBase} ${
-              errors.websiteType ? inputError : inputNormal
-            }`}
+            className={`${inputBase} ${errors.websiteType ? inputError : ""}`}
           >
-            <option value="">Select website type...</option>
+            <option value="">Chọn loại website...</option>
             {serviceCategories.map((cat) => (
               <option key={cat.id} value={cat.id}>
                 {cat.title}
@@ -363,37 +332,34 @@ export function InquiryForm() {
             ))}
           </select>
           {errors.websiteType && (
-            <p
-              id={`${formId}-type-err`}
-              className="font-mono text-xs text-danger"
-            >
+            <p className="text-xs font-medium text-danger">
               {errors.websiteType}
             </p>
           )}
         </div>
       </div>
 
-      {/* Row 3: Optional Budget + Timeline */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      {/* Row 3: Budget + Timeline */}
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-budget`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Estimated Scope / Budget{" "}
-            <span className="font-normal text-ink-subtle">(optional)</span>
+            Ngân sách dự kiến{" "}
+            <span className="font-normal text-ink-subtle">(tùy chọn)</span>
           </label>
           <select
             id={`${formId}-budget`}
             name="budget"
             value={values.budget}
             onChange={(e) => updateField("budget", e.target.value)}
-            className={`${inputBase} ${inputNormal}`}
+            className={inputBase}
           >
-            <option value="">Select if known...</option>
+            <option value="">Chọn mức ngân sách...</option>
             {siteConfig.budgetOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
-                {opt.label.replace(/⟨PLACEHOLDER:\s*([^⟩]+)⟩/g, "[$1]")}
+                {opt.label}
               </option>
             ))}
           </select>
@@ -402,19 +368,19 @@ export function InquiryForm() {
         <div className="space-y-1.5">
           <label
             htmlFor={`${formId}-timeline`}
-            className="block font-mono text-xs font-medium text-ink"
+            className="block text-xs font-semibold text-ink sm:text-sm"
           >
-            Desired Timeline{" "}
-            <span className="font-normal text-ink-subtle">(optional)</span>
+            Thời gian mong muốn{" "}
+            <span className="font-normal text-ink-subtle">(tùy chọn)</span>
           </label>
           <select
             id={`${formId}-timeline`}
             name="timeline"
             value={values.timeline}
             onChange={(e) => updateField("timeline", e.target.value)}
-            className={`${inputBase} ${inputNormal}`}
+            className={inputBase}
           >
-            <option value="">Select timeline...</option>
+            <option value="">Chọn tiến độ...</option>
             {siteConfig.timelineOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
@@ -424,120 +390,102 @@ export function InquiryForm() {
         </div>
       </div>
 
-      {/* Row 4: Project Description */}
+      {/* Row 4: Description */}
       <div className="space-y-1.5">
         <label
           htmlFor={`${formId}-description`}
-          className="block font-mono text-xs font-medium text-ink"
+          className="block text-xs font-semibold text-ink sm:text-sm"
         >
-          Project Description <span className="text-danger">*</span>
+          Mô tả ngắn gọn nhu cầu của bạn <span className="text-danger">*</span>
         </label>
         <textarea
           id={`${formId}-description`}
           name="description"
-          rows={5}
+          rows={4}
           required
           value={values.description}
           onChange={(e) => updateField("description", e.target.value)}
           onBlur={() => handleBlur("description")}
           aria-invalid={Boolean(errors.description)}
-          aria-describedby={`${formId}-desc-hint ${
-            errors.description ? `${formId}-desc-err` : ""
-          }`.trim()}
-          placeholder="Tell me what your business or creative practice does, who visits the site, and any features you have in mind (e.g., portfolio gallery, shoot booking, CMS editing)."
+          placeholder="Chia sẻ lĩnh vực hoạt động, phong cách mong muốn hoặc các tính năng cần có (ví dụ: trưng bày album, đặt lịch hẹn, quản trị bài viết...)."
           className={`${inputBase} resize-y ${
-            errors.description ? inputError : inputNormal
+            errors.description ? inputError : ""
           }`}
         />
-        <p id={`${formId}-desc-hint`} className="font-mono text-[11px] text-ink-subtle">
-          Plain language is welcome—no technical spec needed.
-        </p>
         {errors.description && (
-          <p
-            id={`${formId}-desc-err`}
-            className="font-mono text-xs text-danger"
-          >
+          <p className="text-xs font-medium text-danger">
             {errors.description}
           </p>
         )}
       </div>
 
-      {/* Submission error banner */}
       {status === "error" && (
         <div
           ref={statusBannerRef}
           tabIndex={-1}
           role="alert"
-          className="border border-danger bg-danger-bg p-4 text-sm text-danger"
+          className="rounded-2xl border border-danger/35 bg-danger-bg p-4 text-sm text-danger"
         >
           {errorMessage}
         </div>
       )}
 
-      {/* Honest Demo Mode result banner (never fakes delivery) */}
       {status === "demo" && (
         <div
           ref={statusBannerRef}
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="space-y-3 border border-demo bg-demo-bg p-4 sm:p-5"
+          data-testid="inquiry-demo-banner"
+          className="space-y-3 rounded-2xl border border-accent/25 bg-demo-bg p-4 sm:p-5"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-demo">
-            Validated in Demo Mode — Message Not Sent
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+            Đã kiểm tra hợp lệ (Chế độ xem trước)
           </p>
           <p className="text-sm leading-relaxed text-ink">
-            All fields passed validation, however{" "}
-            <code className="font-mono text-xs">NEXT_PUBLIC_INQUIRY_ENDPOINT</code>{" "}
-            is not configured yet so no network email was sent. Copy your
-            formatted inquiry below{siteConfig.contactEmail ? " or open it directly in your mail app" : ""}:
+            Nội dung yêu cầu đã sẵn sàng. Bạn có thể sao chép bản tóm tắt bên dưới để gửi nhanh qua{" "}
+            <strong>Zalo ({siteConfig.zaloValue})</strong> hoặc mở trực tiếp trong ứng dụng Email:
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               onClick={handleCopySummary}
-              className="pixel-btn pixel-btn-secondary inline-flex min-h-10 items-center gap-2 border border-ink bg-paper-card px-3.5 py-2 font-mono text-xs font-medium text-ink"
+              className="ws-glass-btn ws-glass-btn-secondary inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
             >
-              <span>{copied ? "Copied to Clipboard" : "Copy Inquiry Text"}</span>
-              <PixelIcon name={copied ? "check" : "code"} size={13} />
+              <span>{copied ? "Đã sao chép nội dung!" : "Sao chép tóm tắt"}</span>
             </button>
 
             {siteConfig.contactEmail && (
               <a
                 href={`mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent(
-                  `Project Inquiry — ${values.businessName.trim() || values.name.trim()}`
+                  `Yêu cầu báo giá Web — ${values.businessName.trim() || values.name.trim()}`
                 )}&body=${encodeURIComponent(formatInquirySummary(values))}`}
-                className="pixel-btn inline-flex min-h-10 items-center gap-2 border border-ink bg-accent px-3.5 py-2 font-mono text-xs font-medium text-white"
+                className="ws-glass-btn ws-glass-btn-primary inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
               >
-                <span>Open in Email App</span>
-                <PixelIcon name="arrow-up-right" size={13} />
+                <span>Gửi qua Email</span>
               </a>
             )}
           </div>
         </div>
       )}
 
-      {/* Submit + Privacy Note */}
-      <div className="flex flex-col items-start justify-between gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-        <p className="max-w-md text-xs leading-relaxed text-ink-muted">
-          <strong>Privacy:</strong> Details entered here are used solely to
-          review your project inquiry and reply. Typical response window:{" "}
-          <PlaceholderText text={siteConfig.responseWindow} compact />.
+      <div className="flex flex-col items-start justify-between gap-4 border-t border-accent/12 pt-4 sm:flex-row sm:items-center">
+        <p className="text-xs text-ink-muted">
+          Phản hồi trực tiếp {siteConfig.responseWindow} · Bảo mật thông tin tuyệt đối.
         </p>
 
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="pixel-btn inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2.5 border border-ink bg-accent px-6 py-3 font-mono text-xs sm:w-auto sm:text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-60"
+          className="ws-glass-btn ws-glass-btn-primary inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold sm:w-auto disabled:opacity-60"
         >
           <span>
             {status === "submitting"
-              ? "Checking & Sending..."
+              ? "Đang gửi yêu cầu..."
               : isConfigured
-                ? "Send Project Inquiry"
-                : "Validate Project Brief"}
+                ? "Gửi yêu cầu báo giá"
+                : "Tạo bản tóm tắt báo giá"}
           </span>
-          <PixelIcon name="arrow-right" size={14} />
         </button>
       </div>
     </form>

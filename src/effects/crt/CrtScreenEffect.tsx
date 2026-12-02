@@ -101,7 +101,7 @@ export function CrtProvider({
           aria-label={
             config.enabled ? "Disable CRT effect" : "Enable CRT effect"
           }
-          className="pxl-corner-sm pxl-shadow fixed top-3 right-3 z-[85] inline-flex h-8 items-center gap-1.5 border-2 border-retro-border-strong bg-retro-bg/90 px-2.5 font-mono text-[11px] font-semibold tracking-wider text-retro-text backdrop-blur-sm transition-colors hover:border-retro-cyan hover:text-retro-cyan sm:top-4 sm:right-5"
+          className="pxl-corner-sm pxl-shadow fixed top-2.5 right-3 z-[85] inline-flex h-7 items-center gap-1.5 border-2 border-retro-border-strong bg-retro-bg/90 px-2 font-mono text-[10px] font-semibold tracking-wider text-retro-text backdrop-blur-sm transition-colors hover:border-retro-cyan hover:text-retro-cyan sm:top-4 sm:right-5 sm:h-8 sm:px-2.5 sm:text-[11px]"
         >
           <span
             aria-hidden="true"
@@ -111,7 +111,9 @@ export function CrtProvider({
                 : "bg-retro-muted"
             }`}
           />
-          <span>CRT: {config.enabled ? "ON" : "OFF"}</span>
+          <span>
+            CRT<span className="hidden sm:inline">: {config.enabled ? "ON" : "OFF"}</span>
+          </span>
         </button>
       )}
     </CrtContext.Provider>

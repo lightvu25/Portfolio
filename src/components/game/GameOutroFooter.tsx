@@ -47,16 +47,16 @@ export function GameOutroFooter({ stageIndex }: { stageIndex: number }) {
       <FluidPixelBackdrop />
 
       {/* ── CENTER OUTRO: THANK YOU FOR WATCHING + HIRE ME ── */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-center justify-center px-4 py-12 text-center sm:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-center justify-center px-4 py-8 text-center sm:px-8 sm:py-12">
         <div className="mb-4 flex items-center gap-3">
           <AnimatedPxlKitIcon icon={SparkBurst} size={26} fps={8} />
-          <span className="border border-retro-cyan/40 px-3 py-1 font-mono text-xs tracking-[0.22em] text-retro-cyan uppercase">
+          <span className="border border-retro-cyan/40 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-retro-cyan uppercase sm:px-3 sm:text-xs sm:tracking-[0.22em]">
             END OF REEL // STAGE CLEAR
           </span>
           <AnimatedPxlKitIcon icon={GlowPulse} size={26} fps={6} />
         </div>
 
-        <p className="font-pixel-grid text-4xl leading-none font-bold tracking-[0.08em] text-[#ECF4FF] drop-shadow-[0_0_20px_rgba(0,240,255,0.55)] sm:text-6xl lg:text-7xl">
+        <p className="font-pixel-grid text-3xl leading-[1.06] font-bold tracking-[0.08em] text-[#ECF4FF] drop-shadow-[0_0_20px_rgba(0,240,255,0.55)] sm:text-6xl lg:text-7xl">
           THANK YOU FOR WATCHING
         </p>
 
@@ -77,7 +77,7 @@ export function GameOutroFooter({ stageIndex }: { stageIndex: number }) {
               size="lg"
               iconLeft={
                 <span aria-hidden="true" className="inline-flex">
-                  <EmailAssetIcon size={16} />
+                  <EmailAssetIcon size={16} color="#00F0FF" />
                 </span>
               }
               onClick={() => void handleCopy("email", gameProfile.emailValue)}
@@ -107,7 +107,7 @@ export function GameOutroFooter({ stageIndex }: { stageIndex: number }) {
       <footer className="relative z-10 w-full border-t-2 border-retro-border-strong bg-[#04060A]/90 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           {/* Upper Tier: Pixel Name Left + Page Section Navigation Right */}
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-retro-border/80 py-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-center justify-between gap-3 border-b border-retro-border/80 py-4 text-center sm:flex-row sm:items-center sm:gap-4 sm:py-5 sm:text-left">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -120,7 +120,7 @@ export function GameOutroFooter({ stageIndex }: { stageIndex: number }) {
 
             <nav
               aria-label="Section navigation"
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-end sm:gap-2"
             >
               {sections.map((sec) => (
                 <button
@@ -136,9 +136,43 @@ export function GameOutroFooter({ stageIndex }: { stageIndex: number }) {
           </div>
 
           {/* Lower Tier: Copyright Left + Contact Details Right (No link to /web-service) */}
-          <div className="flex flex-col items-start justify-between gap-2 py-4 font-mono text-xs text-retro-muted sm:flex-row sm:items-center">
+          <div className="flex flex-col items-center justify-between gap-2.5 py-3.5 text-center font-mono text-xs text-retro-muted sm:flex-row sm:items-center sm:gap-2 sm:py-4 sm:text-left">
             <p>{gameProfile.copyrightNotice}</p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+
+            {/* Compact icon-only contacts on phone (< sm) */}
+            <div className="flex items-center gap-3 sm:hidden">
+              <button
+                type="button"
+                onClick={() => void handleCopy("email", gameProfile.emailValue)}
+                aria-label={`Copy email ${gameProfile.emailValue}`}
+                title={gameProfile.emailValue}
+                className="inline-flex h-8 w-8 items-center justify-center border border-retro-border bg-retro-surface/70 text-[#FFD166] transition-colors hover:border-retro-cyan"
+              >
+                <EmailAssetIcon size={15} color="#FFD166" />
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopy("zalo", gameProfile.zaloValue)}
+                aria-label={`Copy Zalo ${gameProfile.zaloValue}`}
+                title={gameProfile.zaloValue}
+                className="inline-flex h-8 w-8 items-center justify-center border border-retro-border bg-retro-surface/70 transition-colors hover:border-retro-cyan"
+              >
+                <ZaloAssetIcon size={15} />
+              </button>
+              <a
+                href={gameProfile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                title="GitHub"
+                className="inline-flex h-8 w-8 items-center justify-center border border-retro-border bg-retro-surface/70 text-retro-cyan transition-colors hover:border-retro-cyan hover:text-white"
+              >
+                <GitHubAssetIcon size={15} />
+              </a>
+            </div>
+
+            {/* Full contact details on tablet/desktop (sm+) */}
+            <div className="hidden sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1">
               <span>Email: {gameProfile.emailValue}</span>
               <span>Zalo: {gameProfile.zaloValue}</span>
               <a

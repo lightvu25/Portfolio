@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="gbg2" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F8FF"/>
+      <stop offset="100%" stop-color="#DFECFF"/>
+    </linearGradient>
+    <linearGradient id="gacc2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#gbg2)"/>
+  <rect x="64" y="56" width="1072" height="688" rx="28" fill="#FFFFFF" fill-opacity="0.9" stroke="#1D4ED8" stroke-opacity="0.16"/>
+  <rect x="108" y="96" width="212" height="32" rx="16" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="130" y="117" fill="#1D4ED8" font-family="monospace" font-weight="600" font-size="12">CHUYÊN KHOA &amp; BẢNG GIÁ</text>
+  <text x="108" y="176" fill="#0B1220" font-family="system-ui, sans-serif" font-weight="700" font-size="34">Danh Mục Dịch Vụ Niêm Yết</text>
+  <rect x="108" y="220" width="312" height="468" rx="24" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <rect x="444" y="220" width="312" height="468" rx="24" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="780" y="220" width="312" height="468" rx="24" fill="#F8FBFF" stroke="#BFDBFE"/>
+  <text x="140" y="280" fill="#0B1220" font-family="system-ui, sans-serif" font-weight="700" font-size="22">Nội Tổng Quát</text>
+  <text x="140" y="340" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="30">1.450.000đ</text>
+  <text x="476" y="280" fill="#0B1220" font-family="system-ui, sans-serif" font-weight="700" font-size="22">Tim Mạch Chuyên Sâu</text>
+  <text x="476" y="340" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="30">2.900.000đ</text>
+  <text x="812" y="280" fill="#0B1220" font-family="system-ui, sans-serif" font-weight="700" font-size="22">Tầm Soát Định Kỳ</text>
+  <text x="812" y="340" fill="#1D4ED8" font-family="system-ui, sans-serif" font-weight="700" font-size="30">4.200.000đ</text>
+  <rect x="476" y="604" width="248" height="48" rx="24" fill="url(#gacc2)"/>
+  <text x="536" y="633" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="14">Đặt lịch khám ngay</text>
+</svg>

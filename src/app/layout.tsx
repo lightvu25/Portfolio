@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   IBM_Plex_Mono,
+  Instrument_Serif,
   Plus_Jakarta_Sans,
   Silkscreen,
   Space_Grotesk,
@@ -51,6 +52,14 @@ const pixelFont = Silkscreen({
   display: "swap",
 });
 
+const editorialSerifFont = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://example.com";
 
@@ -72,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${handjetFont.variable} ${pixelifySansFont.variable} ${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} ${pixelFont.variable}`}
+      className={`${handjetFont.variable} ${pixelifySansFont.variable} ${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} ${pixelFont.variable} ${editorialSerifFont.variable}`}
     >
       <body className="min-h-screen antialiased">{children}</body>
     </html>

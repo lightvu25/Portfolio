@@ -4,20 +4,25 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { GlassOrbStage } from "@/components/web-service/GlassOrbStage";
+import { InteractiveParticleNetwork } from "@/components/web-service/InteractiveParticleNetwork";
+import { LiquidGlassDefs } from "@/components/web-service/LiquidGlassDefs";
+import { WebServiceMagneticScroller } from "@/components/web-service/WebServiceMagneticScroller";
+import { WebServiceMotion } from "@/components/web-service/WebServiceMotion";
 import { siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.brandTitle} — Web Development Services & Portfolio`,
-    template: `%s | ${siteConfig.brandTitle}`,
+    default: `${siteConfig.personName} — ${siteConfig.brandTitle}`,
+    template: `%s | ${siteConfig.personName}`,
   },
   description: siteConfig.description,
   openGraph: {
     type: "website",
-    title: `${siteConfig.brandTitle} — Portfolio & Web Development Services`,
+    title: `${siteConfig.personName} — ${siteConfig.brandTitle}`,
     description: siteConfig.description,
     siteName: siteConfig.brandTitle,
+    locale: "vi_VN",
   },
 };
 
@@ -28,17 +33,24 @@ export default function WebServiceLayout({
 }) {
   return (
     <div
-      lang="en"
-      className="web-service-root flex min-h-screen flex-col bg-paper text-ink"
+      lang="vi"
+      className="web-service-root relative flex min-h-screen flex-col overflow-x-clip bg-paper text-ink"
     >
-      <MotionProvider>
-        <SkipLink />
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-      </MotionProvider>
+      <LiquidGlassDefs />
+      <InteractiveParticleNetwork />
+      <GlassOrbStage />
+      <WebServiceMagneticScroller>
+        <WebServiceMotion>
+          <div className="relative z-10 flex min-h-screen flex-col">
+            <SkipLink />
+            <SiteHeader />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+          </div>
+        </WebServiceMotion>
+      </WebServiceMagneticScroller>
     </div>
   );
 }

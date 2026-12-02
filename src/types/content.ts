@@ -24,6 +24,9 @@ export type WebsiteType =
   | "custom-web-app";
 
 export type ProjectCategory =
+  | "Studio & Đặt lịch"
+  | "Doanh nghiệp & Dịch vụ"
+  | "Thương hiệu & Cửa hàng"
   | "Portfolio & Booking"
   | "Business Website"
   | "Landing Page"
@@ -97,6 +100,8 @@ export interface PricingPackage {
   badge: string;
   name: string;
   startingPrice: string;
+  priceValue: number;
+  priceSuffix: string;
   priceNote: string;
   intendedCustomer: string;
   summary: string;
@@ -136,12 +141,17 @@ export interface FaqItem {
 export interface SiteConfig {
   personName: string;
   brandTitle: string;
+  navIconSrc: string;
+  roleSubtitle: string;
   tagline: string;
   description: string;
   locationLabel: string;
   availabilityLabel: string;
   responseWindow: string;
   contactEmail: string;
+  zaloValue: string;
+  facebookUrl: string;
+  instagramUrl: string;
   inquiryEndpoint: string;
   socialLinks: {
     label: string;
