@@ -148,16 +148,16 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       aria-roledescription="carousel"
       aria-label="Trình diễn dự án web"
       data-ws-project-carousel=""
-      className="space-y-4 outline-none"
+      className="space-y-3 xl:space-y-4 outline-none"
     >
       {/* Asymmetric Stage: Clear Transparent Glass Panels */}
-      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-7">
+      <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-6 xl:gap-7">
         {/* Left Compact Active Project Card */}
-        <div className="order-2 flex flex-col justify-end lg:order-1 lg:col-span-4">
+        <div className="order-2 flex flex-col justify-end lg:order-1 lg:col-span-5 xl:col-span-4">
           <div
             ref={infoWrapRef}
             data-ws-active-project=""
-            className="lg-surface lg-refract space-y-4 rounded-3xl p-6 sm:p-7 xl:p-8"
+            className="lg-surface lg-refract space-y-3 rounded-3xl p-4 sm:p-5 xl:space-y-4 xl:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <span
@@ -172,14 +172,14 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
               </span>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <h3
                 data-ws-project-title=""
-                className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl xl:text-[2rem]"
+                className="font-display text-[clamp(1.35rem,min(2.2vw,3.4svh),2rem)] font-bold tracking-[-0.03em] text-ink"
               >
                 {project.title}
               </h3>
-              <p className="text-sm font-medium text-accent/90">
+              <p className="text-xs font-medium text-accent/90 sm:text-sm">
                 {project.subtitle}
               </p>
             </div>
@@ -190,10 +190,10 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5 xl:gap-2.5 xl:pt-1">
               <Link
                 href={`/web-service/work/${project.slug}/`}
-                className="lg-btn lg-btn-dark inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                className="lg-btn lg-btn-dark inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold sm:text-sm xl:min-h-11 xl:px-5 xl:py-2.5"
               >
                 <span>Xem chi tiết dự án</span>
                 <svg
@@ -218,7 +218,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                   href={liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="lg-btn lg-btn-light lg-refract inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+                  className="lg-btn lg-btn-light lg-refract inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold sm:text-sm xl:min-h-11 xl:px-5 xl:py-2.5"
                 >
                   <span>Truy cập web</span>
                   <span aria-hidden="true">↗</span>
@@ -229,10 +229,16 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         </div>
 
         {/* Right Interactive Showcase Preview */}
-        <div className="order-1 lg:order-2 lg:col-span-8">
-          <div className="lg-surface-featured lg-refract overflow-hidden rounded-3xl p-2.5 sm:p-3.5">
+        <div className="order-1 lg:order-2 lg:col-span-7 xl:col-span-8">
+          <div
+            className={`lg-surface-featured lg-refract mx-auto w-full overflow-hidden rounded-3xl p-2 sm:p-2.5 lg:mr-0 lg:ml-auto xl:p-3.5 ${
+              slides.length > 1
+                ? "lg:max-w-[min(100%,calc(45svh*1.78))] xl:max-w-[min(100%,calc(48svh*1.78))]"
+                : "lg:max-w-[min(100%,calc(51svh*1.78))] xl:max-w-[min(100%,calc(53svh*1.78))]"
+            }`}
+          >
             <div className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white/25 backdrop-blur-md">
-              <div className="flex items-center justify-between border-b border-slate-900/8 bg-white/30 px-4 py-2">
+              <div className="flex items-center justify-between border-b border-slate-900/8 bg-white/30 px-3.5 py-1.5 sm:px-4 sm:py-2">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-slate-400/70" />
                   <span className="h-2 w-2 rounded-full bg-slate-400/70" />
@@ -256,7 +262,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
 
               <div
                 ref={mediaWrapRef}
-                className="relative aspect-[16/9] max-h-[460px] w-full overflow-hidden xl:max-h-[510px] 2xl:max-h-[550px]"
+                className="relative aspect-[16/9] w-full overflow-hidden"
               >
                 {currentSlide &&
                   (hasLiveUrl ? (
@@ -302,7 +308,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
             </div>
 
             {slides.length > 1 && (
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-2">
                   {slides.map((shot, sIdx) => {
                     const active = slideIndex === sIdx;
@@ -313,7 +319,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
                         aria-label={`Xem góc nhìn ${sIdx + 1} của ${project.title}`}
                         aria-pressed={active}
                         onClick={() => setSlideIndex(sIdx)}
-                        className={`relative h-11 w-18 overflow-hidden rounded-xl transition-all sm:h-12 sm:w-22 ${
+                        className={`relative h-9 w-16 overflow-hidden rounded-xl transition-all sm:h-10 sm:w-18 xl:h-12 xl:w-22 ${
                           active
                             ? "ring-2 ring-accent ring-offset-2 ring-offset-transparent"
                             : "opacity-65 hover:opacity-100"
@@ -343,12 +349,12 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
       </div>
 
       {/* Bottom Prev / Dot Tray / Next Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
         <button
           type="button"
           onClick={goPrev}
           aria-label="Dự án trước"
-          className="lg-btn lg-btn-light lg-refract inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold sm:text-sm"
+          className="lg-btn lg-btn-light lg-refract inline-flex min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold sm:min-h-10 sm:px-5 sm:text-sm xl:min-h-11 xl:py-2"
         >
           <span aria-hidden="true">‹</span>
           <span>Dự án trước</span>
@@ -357,7 +363,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         <div
           role="group"
           aria-label="Chọn nhanh dự án"
-          className="lg-tray inline-flex items-center gap-2 rounded-full px-3 py-2"
+          className="lg-tray inline-flex items-center gap-2 rounded-full px-3 py-1.5 sm:py-2"
         >
           {projects.map((p, idx) => {
             const active = idx === activeIndex;
@@ -382,7 +388,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
           type="button"
           onClick={goNext}
           aria-label="Dự án tiếp"
-          className="lg-btn lg-btn-light lg-refract inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold sm:text-sm"
+          className="lg-btn lg-btn-light lg-refract inline-flex min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold sm:min-h-10 sm:px-5 sm:text-sm xl:min-h-11 xl:py-2"
         >
           <span>Dự án tiếp</span>
           <span aria-hidden="true">›</span>

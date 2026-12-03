@@ -45,18 +45,18 @@ export function WebServiceIntro() {
       id="intro"
       data-ws-intro=""
       data-ws-snap-section="0"
-      className="relative flex min-h-svh flex-col justify-between pt-20 pb-7 sm:pt-24 sm:pb-9 lg:h-svh"
+      className="relative flex min-h-svh flex-col justify-between pt-[76px] pb-4 sm:pt-[84px] sm:pb-6 lg:h-svh"
     >
-      <Container className="relative z-10 flex flex-1 flex-col justify-between gap-6">
+      <Container className="relative z-10 flex flex-1 flex-col justify-between gap-4 lg:gap-5">
         {/* Middle Editorial Asymmetric Composition */}
-        <div className="my-auto grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-4">
+        <div className="my-auto grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-4">
           {/* Left: Web DEVELOPER Headline */}
           <div className="lg:col-span-5">
             <h1 data-ws-hero-title="" className="select-none text-left">
-              <span className="ws-serif-italic block pr-3 text-[clamp(4.1rem,8.5vw,7.25rem)] leading-[0.86] font-normal tracking-[-0.02em] text-accent">
+              <span className="ws-serif-italic block pr-3 text-[clamp(3.1rem,min(7.8vw,10.5svh),7rem)] leading-[0.86] font-normal tracking-[-0.02em] text-accent">
                 Web
               </span>
-              <span className="mt-1 block font-display text-[clamp(3rem,5.7vw,5.2rem)] leading-[0.94] font-bold tracking-[-0.05em] uppercase text-ink">
+              <span className="mt-1 block font-display text-[clamp(2.25rem,min(5.2vw,7.1svh),5rem)] leading-[0.94] font-bold tracking-[-0.05em] uppercase text-ink">
                 Developer.
               </span>
             </h1>
@@ -65,26 +65,26 @@ export function WebServiceIntro() {
           {/* Center: Open Viewport Window for the 3D Refractive Glass Orb */}
           <div
             aria-hidden="true"
-            className="min-h-[220px] sm:min-h-[280px] lg:col-span-3 lg:min-h-[360px]"
+            className="min-h-[clamp(140px,24svh,300px)] lg:col-span-3"
           />
 
           {/* Right: Concise Description Above 2 Action Buttons */}
-          <div className="flex flex-col items-start space-y-5 lg:col-span-4 lg:ml-auto lg:max-w-[340px]">
+          <div className="flex flex-col items-start space-y-4 lg:col-span-4 lg:ml-auto lg:max-w-[340px]">
             <p
               data-ws-hero-desc=""
-              className="max-w-md text-sm leading-relaxed font-medium text-ink-muted sm:text-[15px] lg:max-w-[340px]"
+              className="max-w-md text-[clamp(0.84rem,1.05vw,0.95rem)] leading-relaxed font-medium text-ink-muted lg:max-w-[340px]"
             >
               {siteConfig.tagline}
             </p>
 
             <div
               data-ws-hero-ctas=""
-              className="flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-stretch"
+              className="flex w-full flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:flex-col lg:items-stretch lg:gap-3"
             >
               <button
                 type="button"
                 onClick={() => goToSection(1)}
-                className="lg-btn lg-btn-dark inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold sm:w-auto lg:w-full"
+                className="lg-btn lg-btn-dark inline-flex min-h-10 w-full items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-sm font-semibold sm:min-h-11 sm:w-auto lg:w-full xl:min-h-12 xl:px-7 xl:py-3.5"
               >
                 <span>Khám phá sản phẩm</span>
                 <svg
@@ -108,7 +108,7 @@ export function WebServiceIntro() {
               <button
                 type="button"
                 onClick={() => goToSection(2)}
-                className="lg-btn lg-btn-light lg-refract inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold sm:w-auto lg:w-full"
+                className="lg-btn lg-btn-light lg-refract inline-flex min-h-10 w-full items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-sm font-semibold sm:min-h-11 sm:w-auto lg:w-full xl:min-h-12 xl:px-7 xl:py-3.5"
               >
                 <span>Xem bảng giá</span>
               </button>

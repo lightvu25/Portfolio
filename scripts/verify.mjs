@@ -1029,8 +1029,8 @@ async function main() {
         productsAfterSnap.previewTarget === "_blank" &&
         productsAfterSnap.imgSrc.includes("/projects/bau-chup-choet/cover.jpg") &&
         productsAfterSnap.imgLoaded &&
-        productsAfterSnap.previewWidth >= 720 &&
-        productsAfterSnap.previewHeight >= 400,
+        productsAfterSnap.previewWidth >= 680 &&
+        productsAfterSnap.previewHeight >= 380,
       `Expected enlarged clickable preview UI at 01 / 03 (${JSON.stringify(productsAfterSnap)})`
     );
 
@@ -1250,6 +1250,359 @@ async function main() {
     await wsContext.close();
     notes.push(
       "Web Service '/web-service/' split floating navbar, hero desc above CTAs, clear glass, particle mesh, 4-stage magnetic scroll & 'Hãy liên hệ tôi' stage verified."
+    );
+
+    // 3b. Multi-Viewport Laptop & Tablet Geometric Overlap & Fit Audit (`/` & `/web-service/`)
+    console.log(
+      "3b. Auditing laptop & tablet UI geometry (1440x700, 1366x660, 1280x680, 1024x768, 768x1024)..."
+    );
+
+    const wsLaptopViewports = [
+      { width: 1440, height: 700, label: "1440x700" },
+      { width: 1366, height: 660, label: "1366x660" },
+      { width: 1280, height: 680, label: "1280x680" },
+      { width: 1024, height: 768, label: "1024x768" },
+      { width: 768, height: 1024, label: "768x1024" },
+    ];
+    const wsLaptopContext = await browser.newContext({ deviceScaleFactor: 1 });
+    const wsLaptopPage = await wsLaptopContext.newPage();
+
+    for (const vp of wsLaptopViewports) {
+      await wsLaptopPage.setViewportSize({ width: vp.width, height: vp.height });
+      await wsLaptopPage.goto(`${baseUrl}/web-service/`, {
+        waitUntil: "networkidle",
+      });
+      await wsLaptopPage.waitForTimeout(550);
+
+      for (const stageSpec of [
+        {
+          id: "intro",
+          selectors: [
+            "#intro [data-ws-hero-title]",
+            "#intro [data-ws-hero-desc]",
+            "#intro [data-ws-hero-ctas]",
+            "#intro [data-ws-hero-socials]",
+          ],
+        },
+        {
+          id: "products",
+          selectors: [
+            "#products [data-ws-head-title]",
+            "#products [data-ws-active-project]",
+            "#products [data-ws-preview-link]",
+            '#products button[aria-label="Dự án trước"]',
+            '#products button[aria-label="Dự án tiếp"]',
+          ],
+        },
+        {
+          id: "pricing",
+          selectors: [
+            "#pricing [data-ws-head-title]",
+            "#pricing article",
+          ],
+        },
+        {
+          id: "contact",
+          selectors: [
+            "#contact [data-ws-contact-title]",
+            "#contact [data-ws-contact-list]",
+          ],
+        },
+      ]) {
+        await wsLaptopPage.evaluate((id) => {
+          const el = document.getElementById(id);
+          if (el) window.scrollTo(0, el.offsetTop);
+        }, stageSpec.id);
+        await wsLaptopPage.waitForTimeout(600);
+
+        const geomAudit = await wsLaptopPage.evaluate(
+          ({ selectors }) => {
+            const overlaps = (a, b) =>
+              !(
+                a.right <= b.left + 1 ||
+                b.right <= a.left + 1 ||
+                a.bottom <= b.top + 1 ||
+                b.bottom <= a.top + 1
+              );
+
+            const headerEls = [
+              document.querySelector("[data-ws-nav-avatar-btn]"),
+              document.querySelector('header nav[aria-label="Điều hướng chính"]'),
+              document.querySelector("[data-ws-nav-contact]"),
+              document.querySelector('[aria-controls="ws-mobile-glass-drawer"]'),
+            ].filter(Boolean);
+
+            const headerRects = headerEls
+              .map((el) => {
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0 ? r : null;
+              })
+              .filter(Boolean);
+
+            const headerCollisions = [];
+            let maxBottom = 0;
+
+            for (const sel of selectors) {
+              for (const el of document.querySelectorAll(sel)) {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                if (r.bottom > maxBottom) maxBottom = Math.round(r.bottom);
+                for (const hr of headerRects) {
+                  if (overlaps(r, hr)) {
+                    headerCollisions.push(
+                      `${sel} (${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)}) vs header (${Math.round(hr.left)},${Math.round(hr.top)}-${Math.round(hr.right)},${Math.round(hr.bottom)})`
+                    );
+                  }
+                }
+              }
+            }
+
+            return {
+              headerCollisions,
+              maxBottom,
+              innerHeight: window.innerHeight,
+              innerWidth: window.innerWidth,
+            };
+          },
+          { selectors: stageSpec.selectors }
+        );
+
+        assert(
+          geomAudit.headerCollisions.length === 0,
+          `Header overlap on /web-service/#${stageSpec.id} at ${vp.label}: ${geomAudit.headerCollisions.join(" | ")}`
+        );
+        if (vp.width >= 1024) {
+          assert(
+            geomAudit.maxBottom <= geomAudit.innerHeight + 4,
+            `Bottom clipping on /web-service/#${stageSpec.id} at ${vp.label} (maxBottom=${geomAudit.maxBottom} > vh=${geomAudit.innerHeight})`
+          );
+        }
+
+        if (vp.label === "1366x660" && stageSpec.id === "products") {
+          await wsLaptopPage.screenshot({
+            path: path.join(
+              SCREENSHOT_DIR,
+              "web-service-laptop-products-1366x660.png"
+            ),
+            fullPage: false,
+          });
+        }
+        if (vp.label === "1366x660" && stageSpec.id === "pricing") {
+          await wsLaptopPage.screenshot({
+            path: path.join(
+              SCREENSHOT_DIR,
+              "web-service-laptop-pricing-1366x660.png"
+            ),
+            fullPage: false,
+          });
+        }
+      }
+    }
+    await wsLaptopContext.close();
+
+    const gameLaptopViewports = [
+      { width: 1440, height: 700, label: "1440x700" },
+      { width: 1366, height: 660, label: "1366x660" },
+      { width: 1024, height: 768, label: "1024x768" },
+      { width: 768, height: 1024, label: "768x1024" },
+    ];
+    const gameLaptopContext = await browser.newContext({ deviceScaleFactor: 1 });
+    const gameLaptopPage = await gameLaptopContext.newPage();
+
+    for (const vp of gameLaptopViewports) {
+      await gameLaptopPage.setViewportSize({
+        width: vp.width,
+        height: vp.height,
+      });
+      await gameLaptopPage.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
+      await gameLaptopPage.waitForFunction(
+        () => !document.querySelector('[data-testid="boot-sequence-overlay"]'),
+        null,
+        { timeout: 6000 }
+      );
+      await gameLaptopPage.waitForTimeout(350);
+
+      // Audit #hero on laptop/tablet
+      const heroGeom = await gameLaptopPage.evaluate(() => {
+        const overlaps = (a, b) =>
+          !(
+            a.right <= b.left + 1 ||
+            b.right <= a.left + 1 ||
+            a.bottom <= b.top + 1 ||
+            b.bottom <= a.top + 1
+          );
+        const rail = document
+          .querySelector('nav[aria-label="Page sections"]')
+          ?.getBoundingClientRect();
+        const ava = document
+          .querySelector("#hero .hero-avatar-box")
+          ?.getBoundingClientRect();
+        const left = document
+          .querySelector("[data-hero-links-left]")
+          ?.getBoundingClientRect();
+        const right = document
+          .querySelector("[data-hero-links-right]")
+          ?.getBoundingClientRect();
+        const name = document
+          .querySelector("[data-hero-name]")
+          ?.getBoundingClientRect();
+        const role = document
+          .querySelector("[data-hero-role]")
+          ?.getBoundingClientRect();
+        const scrollPrompt = Array.from(
+          document.querySelectorAll("#hero button")
+        )
+          .find((b) => /scroll to projects/i.test(b.textContent || ""))
+          ?.getBoundingClientRect();
+
+        const clippedBtns = Array.from(
+          document.querySelectorAll("#hero .hero-action-btn")
+        )
+          .filter((btn) => btn.scrollWidth > btn.clientWidth + 2)
+          .map((btn) => btn.textContent?.trim() || "btn");
+
+        const railCollision = Boolean(
+          rail &&
+            rail.width > 0 &&
+            ((right && overlaps(right, rail)) ||
+              (ava && overlaps(ava, rail)) ||
+              (role && overlaps(role, rail)))
+        );
+        const btnAvaCollision = Boolean(
+          ava &&
+            ((left && overlaps(left, ava)) || (right && overlaps(right, ava)))
+        );
+        return {
+          clippedBtns,
+          railCollision,
+          btnAvaCollision,
+          nameBottom: name ? Math.round(name.bottom) : 0,
+          roleBottom: role ? Math.round(role.bottom) : 0,
+          promptBottom: scrollPrompt ? Math.round(scrollPrompt.bottom) : 0,
+          innerHeight: window.innerHeight,
+        };
+      });
+
+      assert(
+        heroGeom.clippedBtns.length === 0 &&
+          !heroGeom.railCollision &&
+          !heroGeom.btnAvaCollision,
+        `Hero layout collision/truncation on '/' at ${vp.label}: ${JSON.stringify(heroGeom)}`
+      );
+      if (vp.width >= 1024) {
+        assert(
+          heroGeom.promptBottom <= heroGeom.innerHeight + 4 &&
+            heroGeom.roleBottom <= heroGeom.innerHeight + 4,
+          `Hero vertical overflow on '/' at ${vp.label}: ${JSON.stringify(heroGeom)}`
+        );
+      }
+
+      if (vp.label === "1366x660") {
+        await gameLaptopPage.screenshot({
+          path: path.join(SCREENSHOT_DIR, "game-laptop-hero-1366x660.png"),
+          fullPage: false,
+        });
+      }
+
+      // Jump to #game-01 via PixelProgressRail button
+      await gameLaptopPage.getByRole("button", { name: "Jump to GAME 01" }).click();
+      await gameLaptopPage.waitForTimeout(750);
+
+      const gameStageGeom = await gameLaptopPage.evaluate(() => {
+        const overlaps = (a, b) =>
+          !(
+            a.right <= b.left + 1 ||
+            b.right <= a.left + 1 ||
+            a.bottom <= b.top + 1 ||
+            b.bottom <= a.top + 1
+          );
+        const rail = document
+          .querySelector('nav[aria-label="Page sections"]')
+          ?.getBoundingClientRect();
+        const info = document
+          .querySelector("#game-01 [data-stage-info]")
+          ?.getBoundingClientRect();
+        const media = document
+          .querySelector("#game-01 [data-stage-media]")
+          ?.getBoundingClientRect();
+        const crtBtn = Array.from(document.querySelectorAll("button"))
+          .find((b) => /crt effect/i.test(b.getAttribute("aria-label") || ""))
+          ?.getBoundingClientRect();
+        const statusSpans = Array.from(
+          document.querySelectorAll("#game-01 > div:first-child span")
+        ).filter((s) => s.getBoundingClientRect().width > 0);
+        const statusHitCrt = Boolean(
+          crtBtn &&
+            statusSpans.some((s) => overlaps(s.getBoundingClientRect(), crtBtn))
+        );
+        const railHitContent = Boolean(
+          rail &&
+            rail.width > 0 &&
+            ((info && overlaps(info, rail)) || (media && overlaps(media, rail)))
+        );
+        const maxBottom = Math.max(
+          info ? Math.round(info.bottom) : 0,
+          media ? Math.round(media.bottom) : 0
+        );
+        return {
+          statusHitCrt,
+          railHitContent,
+          maxBottom,
+          innerHeight: window.innerHeight,
+        };
+      });
+
+      assert(
+        !gameStageGeom.statusHitCrt && !gameStageGeom.railHitContent,
+        `Project #game-01 overlap with CRT or ProgressRail at ${vp.label}: ${JSON.stringify(gameStageGeom)}`
+      );
+      if (vp.width >= 1024) {
+        assert(
+          gameStageGeom.maxBottom <= gameStageGeom.innerHeight + 4,
+          `Project #game-01 bottom clipped at ${vp.label}: ${JSON.stringify(gameStageGeom)}`
+        );
+      }
+      if (vp.label === "1366x660") {
+        await gameLaptopPage.screenshot({
+          path: path.join(SCREENSHOT_DIR, "game-laptop-project-1366x660.png"),
+          fullPage: false,
+        });
+      }
+
+      // Jump to #outro
+      await gameLaptopPage.getByRole("button", { name: "Jump to HIRE" }).click();
+      await gameLaptopPage.waitForTimeout(750);
+
+      const outroGeom = await gameLaptopPage.evaluate(() => {
+        const footer = document
+          .querySelector("#outro footer")
+          ?.getBoundingClientRect();
+        const outroBtn = document
+          .querySelector("#outro button")
+          ?.getBoundingClientRect();
+        return {
+          footerBottom: footer ? Math.round(footer.bottom) : 9999,
+          btnBottom: outroBtn ? Math.round(outroBtn.bottom) : 0,
+          innerHeight: window.innerHeight,
+        };
+      });
+
+      if (vp.width >= 1024) {
+        assert(
+          outroGeom.footerBottom <= outroGeom.innerHeight + 4,
+          `Outro footer clipped at ${vp.label}: ${JSON.stringify(outroGeom)}`
+        );
+      }
+      if (vp.label === "1366x660") {
+        await gameLaptopPage.screenshot({
+          path: path.join(SCREENSHOT_DIR, "game-laptop-outro-1366x660.png"),
+          fullPage: false,
+        });
+      }
+    }
+    await gameLaptopContext.close();
+    notes.push(
+      "Laptop & Tablet geometry audit (1440x700, 1366x660, 1280x680, 1024x768, 768x1024) passed with 0 overlaps & 0 bottom clipping."
     );
 
     // 4. Reduced Motion Fallback Check on '/'

@@ -19,15 +19,19 @@ export function SectionHeading({
   return (
     <div
       data-ws-section-head=""
-      className={isCenter ? "mx-auto max-w-3xl space-y-3 text-center" : "space-y-3"}
+      className={
+        isCenter
+          ? "mx-auto max-w-3xl space-y-2 text-center sm:space-y-2.5"
+          : "space-y-2 sm:space-y-2.5"
+      }
     >
-      <div className="overflow-hidden pb-1">
+      <div className="overflow-hidden pb-0.5">
         <HeadingTag
           data-ws-head-title=""
           className={
             HeadingTag === "h1"
-              ? "font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
-              : "font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+              ? "font-display text-[clamp(1.8rem,min(4vw,5.2svh),3.25rem)] leading-[1.06] font-bold tracking-[-0.035em] text-ink"
+              : "font-display text-[clamp(1.6rem,min(3vw,4.3svh),2.75rem)] leading-[1.08] font-bold tracking-[-0.03em] text-ink"
           }
         >
           {title}

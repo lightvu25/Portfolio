@@ -128,11 +128,11 @@ export function GameProjectStage({
           "--game-accent": game.theme.accentHex,
         } as React.CSSProperties
       }
-      className="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between px-3.5 pt-3.5 pb-4 sm:px-8 sm:py-7 lg:h-[100dvh] lg:py-9 lg:pl-12 lg:pr-20 xl:pl-16 xl:pr-24"
+      className="relative z-10 flex min-h-[100dvh] w-full flex-col justify-between px-3.5 pt-3.5 pb-4 sm:py-5 sm:pr-24 sm:pl-7 md:pr-24 md:pl-8 lg:h-[100dvh] lg:py-[clamp(1rem,2.4dvh,2.25rem)] lg:pr-24 lg:pl-12 xl:pr-28 xl:pl-16"
     >
-      {/* Top Status Bar (padded right on desktop/mobile so [CRT: ON/OFF] never collides) */}
+      {/* Top Status Bar (padded right on desktop/tablet/mobile so [CRT: ON/OFF] never collides) */}
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="flex items-center justify-between gap-4 border-b border-white/15 pr-20 pb-2 font-mono text-[11px] tracking-wider text-retro-muted sm:pr-28 sm:pb-2.5 sm:text-xs">
+        <div className="flex items-center justify-between gap-4 border-b border-white/15 pr-20 pb-2 font-mono text-[11px] tracking-wider text-retro-muted sm:pr-24 sm:pb-2.5 sm:text-xs lg:pr-28">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
@@ -156,15 +156,15 @@ export function GameProjectStage({
       </div>
 
       {/* Main Two-Column Showcase (Mobile/Tablet: Media TOP, Title + Description BELOW | Desktop: Alternating Left/Right) */}
-      <div className="mx-auto my-auto grid w-full max-w-[1440px] items-center gap-3.5 py-2.5 sm:gap-5 sm:py-4 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto my-auto grid w-full max-w-[1440px] items-center gap-3.5 py-2 sm:gap-4 sm:py-3 lg:grid-cols-12 lg:gap-7 xl:gap-10">
         {/* INFO COLUMN: Title, Badges, Long Scrollable Bullet Description, Buttons */}
         <div
           data-stage-info
-          className={`order-2 flex min-h-0 min-w-0 flex-col justify-between space-y-2.5 sm:space-y-4 lg:col-span-5 lg:max-h-[76dvh] ${
+          className={`order-2 flex min-h-0 min-w-0 flex-col justify-between space-y-2.5 sm:space-y-3.5 lg:col-span-5 lg:max-h-[78dvh] ${
             mediaOnLeft ? "lg:order-2" : "lg:order-1"
           }`}
         >
-          <div className="flex flex-col gap-1.5 sm:gap-3">
+          <div className="flex flex-col gap-1.5 sm:gap-2.5">
             <div className="order-3 flex flex-wrap items-center gap-1.5 sm:order-1 sm:gap-2">
               <PixelBadge tone={game.theme.pxlTone} size="sm">
                 {game.genre}
@@ -180,7 +180,7 @@ export function GameProjectStage({
             </div>
 
             <h2
-              className="order-1 font-display text-2xl leading-[1.04] font-bold tracking-wide text-white sm:order-2 sm:text-4xl lg:text-5xl"
+              className="order-1 font-display text-[clamp(1.5rem,min(3.4vw,4.8dvh),3rem)] leading-[1.04] font-bold tracking-wide text-white sm:order-2"
               style={{
                 textShadow: `0 0 18px ${game.theme.accentHex}55`,
               }}
@@ -201,7 +201,7 @@ export function GameProjectStage({
             data-inner-scroll
             tabIndex={0}
             aria-label={`${game.title} feature breakdown`}
-            className="pixel-scrollbar max-h-[22dvh] space-y-2.5 overflow-y-auto border-l-2 bg-[#04060A]/65 py-2 pr-2.5 pl-3 backdrop-blur-xs sm:max-h-[30dvh] sm:space-y-3 sm:pr-3 sm:pl-4 lg:max-h-[42dvh]"
+            className="pixel-scrollbar max-h-[22dvh] space-y-2.5 overflow-y-auto border-l-2 bg-[#04060A]/65 py-2 pr-2.5 pl-3 backdrop-blur-xs sm:max-h-[25dvh] sm:space-y-3 sm:pr-3 sm:pl-4 lg:max-h-[clamp(125px,33dvh,380px)]"
             style={{ borderColor: `${game.theme.accentHex}88` }}
           >
             <p className="text-[13px] leading-relaxed text-[#D8E5FA] sm:text-[15px]">
@@ -276,18 +276,19 @@ export function GameProjectStage({
         {/* MEDIA COLUMN: Gameplay Video Monitor + Bottom Thumbnail Strip */}
         <div
           data-stage-media
-          className={`order-1 flex min-w-0 flex-col gap-2 sm:gap-3 lg:col-span-7 ${
+          className={`order-1 flex min-w-0 flex-col gap-2 lg:col-span-7 ${
             mediaOnLeft ? "lg:order-1" : "lg:order-2"
           }`}
         >
-          <div
-            ref={mediaContainerRef}
-            className="pxl-corner-md relative overflow-hidden border-2 bg-[#030509]"
-            style={{
-              borderColor: game.theme.accentHex,
-              boxShadow: `0 0 32px ${game.theme.accentHex}2A`,
-            }}
-          >
+          <div className="flex w-full flex-col gap-2 sm:gap-2.5 lg:mx-auto lg:max-w-[min(100%,calc(48dvh*16/9))]">
+            <div
+              ref={mediaContainerRef}
+              className="pxl-corner-md relative overflow-hidden border-2 bg-[#030509]"
+              style={{
+                borderColor: game.theme.accentHex,
+                boxShadow: `0 0 32px ${game.theme.accentHex}2A`,
+              }}
+            >
             {/* Clean Top Monitor Bezel Bar (never covers gameplay footage) */}
             <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#070B14] px-2.5 py-1 font-mono text-[10px] text-white sm:px-3 sm:py-1.5">
               <span className="flex items-center gap-1.5 truncate">
@@ -357,50 +358,51 @@ export function GameProjectStage({
             </div>
           </div>
 
-          {/* Bottom Thumbnail Strip (3-column compact grid on mobile, horizontal strip on sm+) */}
-          <div
-            role="group"
-            aria-label={`Select gameplay video or screenshot for ${game.title}`}
-            className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2.5 sm:overflow-x-auto sm:pb-1"
-          >
-            {game.media.map((item, idx) => {
-              const selected = idx === mediaIdx;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setMediaIdx(idx)}
-                  aria-pressed={selected}
-                  aria-label={item.label}
-                  className="group relative flex w-full flex-col overflow-hidden border-2 bg-[#060910] text-left transition-transform hover:-translate-y-0.5 sm:w-40 sm:shrink-0"
-                  style={{
-                    borderColor: selected
-                      ? game.theme.accentHex
-                      : "rgba(255,255,255,0.16)",
-                    boxShadow: selected
-                      ? `0 0 12px ${game.theme.accentHex}55`
-                      : "none",
-                  }}
-                >
-                  <div className="relative aspect-video w-full overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.poster}
-                      alt={item.label}
-                      className="h-full w-full object-cover opacity-85 group-hover:opacity-100"
-                    />
-                  </div>
-                  <span
-                    className="hidden truncate px-1.5 py-0.5 font-mono text-[10px] sm:block"
+            {/* Bottom Thumbnail Strip (3-column compact grid on mobile, horizontal strip on sm+) */}
+            <div
+              role="group"
+              aria-label={`Select gameplay video or screenshot for ${game.title}`}
+              className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2 sm:overflow-x-auto sm:pb-1"
+            >
+              {game.media.map((item, idx) => {
+                const selected = idx === mediaIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setMediaIdx(idx)}
+                    aria-pressed={selected}
+                    aria-label={item.label}
+                    className="group relative flex w-full flex-col overflow-hidden border-2 bg-[#060910] text-left transition-transform hover:-translate-y-0.5 sm:w-[clamp(7rem,10.5vw,10rem)] sm:shrink-0"
                     style={{
-                      color: selected ? game.theme.accentHex : "#94A3B8",
+                      borderColor: selected
+                        ? game.theme.accentHex
+                        : "rgba(255,255,255,0.16)",
+                      boxShadow: selected
+                        ? `0 0 12px ${game.theme.accentHex}55`
+                        : "none",
                     }}
                   >
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
+                    <div className="relative aspect-video w-full overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.poster}
+                        alt={item.label}
+                        className="h-full w-full object-cover opacity-85 group-hover:opacity-100"
+                      />
+                    </div>
+                    <span
+                      className="hidden truncate px-1.5 py-0.5 font-mono text-[10px] sm:block"
+                      style={{
+                        color: selected ? game.theme.accentHex : "#94A3B8",
+                      }}
+                    >
+                      {item.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

@@ -84,11 +84,11 @@ export function SiteHeader() {
   return (
     <header
       data-ws-navbar=""
-      className="pointer-events-none fixed top-3 right-0 left-0 z-50 px-3 sm:top-4 sm:px-6 lg:px-10"
+      className="pointer-events-none fixed top-2.5 right-0 left-0 z-50 px-3 sm:top-3.5 sm:px-6 lg:px-8 xl:px-10"
     >
       <div
         data-ws-navbar-row=""
-        className="mx-auto flex h-14 max-w-[1480px] items-center justify-between gap-3 sm:h-16"
+        className="mx-auto flex h-12 max-w-[1480px] items-center justify-between gap-3 sm:h-14"
       >
         {/* Left Island: Standalone Circular Avatar / Brand Icon (No Name Text) */}
         <Link
@@ -98,7 +98,7 @@ export function SiteHeader() {
           onPointerLeave={handleMagneticLeave}
           aria-label="Trang đầu"
           data-ws-nav-avatar-btn=""
-          className="lg-btn lg-btn-light lg-refract pointer-events-auto relative z-10 flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full p-0.5 sm:h-11 sm:w-11"
+          className="lg-btn lg-btn-light lg-refract pointer-events-auto relative z-10 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full p-0.5 sm:h-10 sm:w-10"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -164,7 +164,7 @@ export function SiteHeader() {
             onPointerLeave={handleMagneticLeave}
             data-ws-nav-contact=""
             aria-current={activeIndex === 3 ? "page" : undefined}
-            className="lg-btn lg-btn-dark hidden min-h-10 items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-tight sm:inline-flex lg:text-[13px]"
+            className="lg-btn lg-btn-dark hidden min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-tight sm:inline-flex sm:min-h-10 sm:px-5 sm:py-2 lg:text-[13px]"
           >
             <span>Liên hệ</span>
             <svg

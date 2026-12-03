@@ -12,9 +12,9 @@ export function WebServicePricing() {
       id="pricing"
       data-ws-pricing=""
       data-ws-snap-section="2"
-      className="relative flex min-h-svh flex-col justify-center pt-20 pb-6 sm:pt-22 sm:pb-8 lg:h-svh"
+      className="relative flex min-h-svh flex-col pt-[76px] pb-4 sm:pt-[84px] sm:pb-5 lg:h-svh"
     >
-      <Container className="relative z-10 space-y-7 sm:space-y-8">
+      <Container className="relative z-10 my-auto space-y-3.5 sm:space-y-5 xl:space-y-7">
         <SectionHeading
           index="03"
           eyebrow="Bảng giá"

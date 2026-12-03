@@ -12,9 +12,9 @@ export function WebServiceProducts() {
       id="products"
       data-ws-products=""
       data-ws-snap-section="1"
-      className="relative flex min-h-svh flex-col justify-center pt-20 pb-5 sm:pt-22 sm:pb-6 lg:h-svh"
+      className="relative flex min-h-svh flex-col pt-[76px] pb-4 sm:pt-[84px] sm:pb-5 lg:h-svh"
     >
-      <Container className="relative z-10 space-y-4 sm:space-y-5">
+      <Container className="relative z-10 my-auto space-y-3 sm:space-y-4">
         <SectionHeading
           index="02"
           eyebrow="Sản phẩm"

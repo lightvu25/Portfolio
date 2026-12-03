@@ -66,6 +66,23 @@ function shouldYieldToInnerScroll(
   return scrollBox.scrollTop > 2;
 }
 
+function shouldYieldToTallSection(
+  activeIndex: number,
+  direction: 1 | -1
+): boolean {
+  const currentEl = document.querySelector<HTMLElement>(
+    `[data-snap-section="${activeIndex}"]`
+  );
+  if (!currentEl) return false;
+  const rect = currentEl.getBoundingClientRect();
+  const vh = window.innerHeight || 900;
+
+  if (direction === 1) {
+    return rect.bottom > vh + 8;
+  }
+  return rect.top < -8;
+}
+
 export function MagneticScrollProvider({
   sections,
   children,
@@ -153,7 +170,10 @@ export function MagneticScrollProvider({
       if (Math.abs(e.deltaY) < 3) return;
       const dir: 1 | -1 = e.deltaY > 0 ? 1 : -1;
 
-      if (shouldYieldToInnerScroll(e.target, dir)) {
+      if (
+        shouldYieldToInnerScroll(e.target, dir) ||
+        shouldYieldToTallSection(activeRef.current, dir)
+      ) {
         return;
       }
 
@@ -184,7 +204,10 @@ export function MagneticScrollProvider({
       if (Math.abs(delta) < 18) return;
       const dir: 1 | -1 = delta > 0 ? 1 : -1;
 
-      if (shouldYieldToInnerScroll(e.target, dir)) {
+      if (
+        shouldYieldToInnerScroll(e.target, dir) ||
+        shouldYieldToTallSection(activeRef.current, dir)
+      ) {
         return;
       }
 
@@ -222,11 +245,21 @@ export function MagneticScrollProvider({
       }
 
       if (e.key === "ArrowDown" || e.key === "PageDown") {
-        if (shouldYieldToInnerScroll(e.target, 1)) return;
+        if (
+          shouldYieldToInnerScroll(e.target, 1) ||
+          shouldYieldToTallSection(activeRef.current, 1)
+        ) {
+          return;
+        }
         e.preventDefault();
         goToSection(activeRef.current + 1);
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
-        if (shouldYieldToInnerScroll(e.target, -1)) return;
+        if (
+          shouldYieldToInnerScroll(e.target, -1) ||
+          shouldYieldToTallSection(activeRef.current, -1)
+        ) {
+          return;
+        }
         e.preventDefault();
         goToSection(activeRef.current - 1);
       } else if (e.key === "Home") {

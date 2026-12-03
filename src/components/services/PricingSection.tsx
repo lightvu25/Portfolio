@@ -28,19 +28,19 @@ export function PricingSection() {
   };
 
   return (
-    <div className="grid w-full gap-6 lg:grid-cols-3 lg:items-stretch xl:gap-7">
+    <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3 lg:items-stretch lg:gap-5 xl:gap-7">
       {pricingPackages.map((pkg) => (
         <article
           key={pkg.id}
           data-ws-card=""
           data-ws-tilt=""
-          className={`lg-refract flex flex-col justify-between rounded-3xl p-6 sm:p-7 xl:p-8 ${
+          className={`ws-pricing-card lg-refract flex flex-col justify-between rounded-3xl p-5 sm:p-6 xl:p-8 ${
             pkg.highlighted
-              ? "lg-surface-featured lg:-translate-y-2"
+              ? "lg-surface-featured lg:-translate-y-1.5 xl:-translate-y-2"
               : "lg-surface"
           }`}
         >
-          <div className="space-y-5">
+          <div className="space-y-3.5 xl:space-y-5">
             {/* Compact Badge + Delivery Timeline */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -57,23 +57,23 @@ export function PricingSection() {
               </span>
             </div>
 
-            <h3 className="font-display text-2xl font-bold tracking-[-0.025em] text-ink xl:text-[1.7rem]">
+            <h3 className="font-display text-[clamp(1.15rem,min(1.8vw,2.6svh),1.7rem)] font-bold tracking-[-0.025em] text-ink">
               {pkg.name}
             </h3>
 
             {/* Animated Count-Up Price inside Clear Glass Frame */}
-            <div className="rounded-2xl border border-slate-900/10 bg-white/18 px-5 py-4 backdrop-blur-md">
+            <div className="ws-pricing-price-box rounded-2xl border border-slate-900/10 bg-white/18 px-4 py-3 backdrop-blur-md xl:px-5 xl:py-4">
               <p
                 data-ws-count-to={pkg.priceValue}
                 data-ws-count-suffix={pkg.priceSuffix}
-                className="font-display text-3xl font-bold tracking-[-0.03em] tabular-nums text-ink sm:text-[2.2rem] xl:text-[2.45rem]"
+                className="font-display text-[clamp(1.6rem,min(2.6vw,3.8svh),2.45rem)] font-bold tracking-[-0.03em] tabular-nums text-ink"
               >
                 {pkg.startingPrice}
               </p>
             </div>
 
             {/* 4 Concise Deliverables */}
-            <ul className="space-y-2.5 text-sm font-medium text-ink-muted sm:text-[15px]">
+            <ul className="space-y-2 text-[13px] font-medium text-ink-muted sm:text-sm xl:space-y-2.5 xl:text-[15px]">
               {pkg.includedFeatures.slice(0, 4).map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <svg
@@ -105,11 +105,11 @@ export function PricingSection() {
             </ul>
           </div>
 
-          <div className="mt-6 pt-1">
+          <div className="mt-4 pt-1 xl:mt-6">
             <button
               type="button"
               onClick={() => handleSelectPackage(pkg)}
-              className={`lg-btn flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold ${
+              className={`lg-btn flex min-h-10 w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold xl:min-h-12 xl:px-6 xl:py-3 xl:text-[15px] ${
                 pkg.highlighted
                   ? "lg-btn-dark"
                   : "lg-btn-light lg-refract"

@@ -94,10 +94,10 @@ export function GameHero({
       />
 
       {/* ── BOTTOM 50%: AVATAR + 6 SYMMETRIC BUTTONS ON AVATAR ROW, TITLE BELOW ── */}
-      <div className="relative z-20 flex flex-1 flex-col justify-between bg-[#060911]/95 px-3.5 pt-0 pb-5 sm:px-6 sm:pb-5 lg:px-10 lg:pb-5">
+      <div className="relative z-20 flex flex-1 flex-col justify-between bg-[#060911]/95 px-3.5 pt-0 pb-4 sm:px-24 sm:pb-5 lg:px-24 lg:pb-4 xl:px-28 xl:pb-5">
         <HeroIntroPixelBackdrop />
 
-        <div className="relative z-20 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-2 content-start gap-x-2 gap-y-0 sm:grid-cols-1 sm:gap-x-0 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:content-normal lg:items-center lg:gap-x-8 lg:gap-y-2">
+        <div className="relative z-20 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-2 content-start gap-x-2 gap-y-0 sm:grid-cols-1 sm:gap-x-0 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:content-normal lg:items-center lg:gap-x-4 lg:gap-y-1.5 xl:gap-x-8 xl:gap-y-2">
           {/* 1. Centered Pixel-Bordered Avatar straddling the horizon line (Row 1, Center) */}
           <div
             className="hero-avatar-stage relative z-30 order-1 col-span-2 flex flex-col items-center sm:col-span-1 lg:col-start-2 lg:row-start-1"
@@ -138,9 +138,9 @@ export function GameHero({
           {/* 2. Left 3 Action Buttons — aligned on the Avatar row on desktop (Row 1, Left) */}
           <div
             data-hero-links-left=""
-            className="order-3 col-span-1 mt-7 flex items-center justify-self-end sm:col-span-1 sm:mt-6 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-1 lg:row-start-1 lg:mt-0 lg:max-w-[460px] lg:justify-self-end"
+            className="order-3 col-span-1 mt-7 flex items-center justify-self-end sm:col-span-1 sm:mt-6 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-1 lg:row-start-1 lg:mt-0 lg:max-w-[440px] lg:justify-self-end"
           >
-            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-3">
+            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-2 xl:gap-3">
               <PixelButton
                 asChild
                 tone="cyan"
@@ -209,9 +209,9 @@ export function GameHero({
           {/* 3. Right 3 Action Buttons — aligned on the Avatar row on desktop (Row 1, Right) */}
           <div
             data-hero-links-right=""
-            className="order-4 col-span-1 mt-7 flex items-center justify-self-start sm:col-span-1 sm:mt-3 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:max-w-[460px] lg:justify-self-start"
+            className="order-4 col-span-1 mt-7 flex items-center justify-self-start sm:col-span-1 sm:mt-3 sm:w-full sm:max-w-[440px] sm:justify-self-center lg:col-start-3 lg:row-start-1 lg:mt-0 lg:max-w-[440px] lg:justify-self-start"
           >
-            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-3">
+            <div className="flex items-center gap-2 sm:grid sm:w-full sm:grid-cols-3 sm:gap-2 xl:gap-3">
               <PixelButton
                 type="button"
                 tone="pink"
@@ -284,7 +284,7 @@ export function GameHero({
         </div>
 
         {/* Bottom Magnetic Scroll Prompt */}
-        <div className="relative z-10 mt-auto flex justify-center pt-5 sm:mt-2 sm:pt-0">
+        <div className="relative z-10 mt-auto flex justify-center pt-4 sm:mt-1.5 sm:pt-0">
           <button
             type="button"
             onClick={() => goToSection(1)}

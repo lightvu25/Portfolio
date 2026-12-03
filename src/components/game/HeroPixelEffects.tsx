@@ -113,13 +113,13 @@ export function RoleWithInvaders({ role }: { role: string }) {
           icon={SpaceInvaderAlien}
           size={30}
           fps={3}
-          className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8"
+          className="h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8"
         />
       </span>
 
       <p
         data-hero-role=""
-        className="font-display text-[clamp(1.25rem,5.5vw,1.6rem)] leading-none font-bold tracking-wider text-[#00FF88] drop-shadow-[0_0_14px_rgba(0,255,136,0.48)] sm:text-4xl lg:text-[2.35rem] xl:text-[2.6rem]"
+        className="font-display text-[clamp(1.375rem,min(4vw,4.4dvh),2.6rem)] leading-none font-bold tracking-wider text-[#00FF88] drop-shadow-[0_0_14px_rgba(0,255,136,0.48)]"
       >
         {role}
       </p>
@@ -133,7 +133,7 @@ export function RoleWithInvaders({ role }: { role: string }) {
           icon={SpaceInvaderAlien}
           size={30}
           fps={3}
-          className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8"
+          className="h-6 w-6 sm:h-7 sm:w-7 xl:h-8 xl:w-8"
         />
       </span>
     </div>
@@ -175,7 +175,7 @@ export function SparkleNameHeading({ fullName }: { fullName: string }) {
 
       <h1
         data-hero-name=""
-        className="hero-name-sparkle font-display text-[clamp(1.85rem,8.4vw,2.5rem)] leading-[1.04] font-bold tracking-wide text-[#ECF4FF] sm:text-6xl lg:text-[4.25rem] xl:text-[4.75rem]"
+        className="hero-name-sparkle font-display text-[clamp(1.85rem,min(7.5vw,8dvh),4.75rem)] leading-[1.04] font-bold tracking-wide text-[#ECF4FF]"
       >
         {fullName}
       </h1>

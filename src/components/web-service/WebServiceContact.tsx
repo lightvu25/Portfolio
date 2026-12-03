@@ -93,9 +93,9 @@ export function WebServiceContact() {
       id="contact"
       data-ws-contact=""
       data-ws-snap-section="3"
-      className="relative flex min-h-svh flex-col justify-between pt-20 pb-4 sm:pt-22 sm:pb-6 lg:h-svh"
+      className="relative flex min-h-svh flex-col justify-between pt-[76px] pb-4 sm:pt-[84px] sm:pb-5 lg:h-svh"
     >
-      <Container className="relative z-10 my-auto flex flex-col items-center space-y-7 text-center">
+      <Container className="relative z-10 my-auto flex flex-col items-center space-y-6 text-center sm:space-y-7">
         <div
           data-ws-section-head=""
           className="flex flex-col items-center space-y-3 text-center"
@@ -103,7 +103,7 @@ export function WebServiceContact() {
           <h2
             data-ws-head-title=""
             data-ws-contact-title=""
-            className="font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]"
+            className="font-display text-[clamp(2rem,min(4.8vw,6.2svh),3.35rem)] leading-[1.08] font-bold tracking-[-0.035em] text-ink"
           >
             Hãy liên hệ tôi
           </h2>
