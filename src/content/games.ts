@@ -1,12 +1,37 @@
 import type { Tone } from "@pxlkit/ui-kit/common";
 
+export type MediaOrientation = "landscape" | "portrait";
+
 export interface GameMediaItem {
+  /** Optional unique ID (auto-generated if omitted). */
+  id?: string;
+  type: "video" | "image";
+  src: string;
+  /** Video thumbnail image (optional for `type: "image"` — defaults to `src`; optional for videos). */
+  poster?: string;
+  /** Optional short thumbnail label (auto-defaults to `"Video Demo"` or `"Shot 01"`). */
+  label?: string;
+  /** Optional caption shown in bottom bar (defaults to `label`). */
+  caption?: string;
+  /** Optional per-item override; defaults to the project's `mediaOrientation`. */
+  orientation?: MediaOrientation;
+}
+
+/**
+ * Each media entry can be:
+ * - a `GameMediaItem` object (for your 1 video demo or labeled screenshots), OR
+ * - a plain screenshot path string like `"/games/game-01/shot-01.png"` for quick bulk screenshots.
+ */
+export type GameMediaEntry = GameMediaItem | string;
+
+export interface ResolvedGameMediaItem {
   id: string;
   type: "video" | "image";
   src: string;
   poster: string;
   label: string;
   caption: string;
+  orientation: MediaOrientation;
 }
 
 export interface GameTheme {
@@ -17,6 +42,14 @@ export interface GameTheme {
   accentHex: string;
   secondaryHex: string;
   pxlTone: Tone;
+}
+
+export interface GameDownloadItem {
+  label: string;
+  url: string;
+  meta?: string;
+  /** Optional: force HTML `download` attribute (auto-enabled for local `/...` file paths). */
+  directDownload?: boolean;
 }
 
 export interface GameProject {
@@ -32,24 +65,85 @@ export interface GameProject {
   theme: GameTheme;
   summary: string;
   features: string[];
-  liveUrl: string;
-  liveLabel: string;
-  sourceUrl: string;
-  sourceLabel: string;
-  media: GameMediaItem[];
+  /** Leave empty (`""`) or omit to hide the primary link button. */
+  liveUrl?: string;
+  liveLabel?: string;
+  /** Leave empty (`""`) or omit to hide the GitHub button. */
+  sourceUrl?: string;
+  sourceLabel?: string;
+  /** Optional dropdown trigger label (defaults to `"Downloads"`). */
+  downloadsLabel?: string;
+  /** Optional list of downloadable files; renders a Downloads dropdown only when non-empty. */
+  downloads?: GameDownloadItem[];
+  /** Gameplay monitor orientation: `"landscape"` (16:9, default) or `"portrait"` (9:16). */
+  mediaOrientation?: MediaOrientation;
+  /** Put your 1 video demo first, then as many screenshots as you like (objects or plain path strings). */
+  media: GameMediaEntry[];
+}
+
+export function resolveGameMedia(game: GameProject): ResolvedGameMediaItem[] {
+  const defaultOrientation: MediaOrientation =
+    game.mediaOrientation ?? "landscape";
+  let videoCount = 0;
+  let imageCount = 0;
+
+  return game.media.map((entry, idx) => {
+    const item: GameMediaItem =
+      typeof entry === "string" ? { type: "image", src: entry } : entry;
+
+    const isVideo = item.type === "video";
+    if (isVideo) {
+      videoCount += 1;
+    } else {
+      imageCount += 1;
+    }
+
+    const defaultLabel = isVideo
+      ? videoCount === 1
+        ? "Video Demo"
+        : `Video ${String(videoCount).padStart(2, "0")}`
+      : `Shot ${String(imageCount).padStart(2, "0")}`;
+
+    const label = item.label?.trim() || defaultLabel;
+    const caption =
+      item.caption?.trim() ||
+      (item.label?.trim()
+        ? item.label.trim()
+        : isVideo
+          ? "Gameplay Video Demo"
+          : `Screenshot ${String(imageCount).padStart(2, "0")}`);
+
+    const src = item.src.trim();
+    const poster = item.poster?.trim() || (!isVideo ? src : "");
+
+    return {
+      id: item.id?.trim() || `${game.id}-media-${idx + 1}`,
+      type: item.type,
+      src,
+      poster,
+      label,
+      caption,
+      orientation: item.orientation ?? defaultOrientation,
+    };
+  });
 }
 
 /**
  * 4 Game Projects showcased on `/`.
- * Edit titles, bullet descriptions, links, and drop real `.mp4` / `.png` files into `public/games/`.
+ * - Edit titles, bullet descriptions, links, and drop real `.mp4` / `.png` files into `public/games/`.
+ * - Set `sourceUrl: ""` (or omit it) to hide the GitHub button cleanly; same for `liveUrl`.
+ * - Add `downloads: [...]` on a project to display a Downloads dropdown menu.
+ * - Set `mediaOrientation: "portrait"` or `"landscape"` per project (or `orientation` per media item).
+ * - In `media`, put 1 `{ type: "video", ... }` demo followed by as many screenshots as you want
+ *   (either `{ type: "image", src, label, caption }` or just `"/games/game-01/shot-01.png"`).
  */
 export const gameProjects: GameProject[] = [
   {
     id: "game-01",
     index: "01",
-    title: "GRAVITA",
-    subtitle: "Grid-Based Sci-Fi Puzzle",
-    genre: "2D Puzzle / Strategy",
+    title: "XEVYRA",
+    subtitle: "Multi-Mode Sci-Fi Mobile Puzzle",
+    genre: "2D Puzzle / Endless Runner",
     engine: "Unity · C#",
     year: "2026",
     role: "Solo Developer",
@@ -63,46 +157,53 @@ export const gameProjects: GameProject[] = [
       pxlTone: "cyan",
     },
     summary:
-      "A sci-fi puzzle game built around grid-based movement, environmental hazards, and tactical decision-making. Players navigate levels, interact with obstacles, and use abilities to reach the exit.",
+      "A multi-mode sci-fi mobile puzzle game built around deterministic slide-until-wall movement, tactical hazards, and modular power-ups. Features a 20-level campaign, live-ops events, and an endless stitched-room maze runner with full mobile monetization.",
     features: [
-      "Grid-Based Movement: Implemented deterministic grid movement with directional input, slide mechanics, and input buffering.",
-      "Hazard & Block Systems: Developed modular environmental hazards and interactive blocks that affect player movement and level navigation.",
-      "Level Management: Implemented level configuration, objectives, progression, and level loading.",
-      "Power-Up System: Designed a charge-based ability system with limited uses.",
-      "Economy & Progression: Implemented coin and gem currencies, shop, missions, achievements, and upgrade progression.",
-      "Input Support: Added keyboard and touch controls.",
+      "Multi-Mode Gameplay: Built a 20-level campaign, live-ops events, and an endless maze runner streaming 4-way stitched rooms with synchronous Tilemap merging.",
+      "Deterministic Grid Physics: Implemented slide-until-wall movement with velocity tiers, turn input buffering, and priority-ordered cell interaction resolution.",
+      "Modular Mechanics & Power-Ups: Engineered 6 upgradeable abilities, interactive blocks, timed hazards, and patrol drones backed by ScriptableObject data configs.",
+      "Economy & Retention Loops: Developed an atomic dual-currency economy, 44 missions, 9 achievements, cosmetic skins, and pity-based loot packs.",
+      "Monetization & Analytics: Integrated Unity IAP v5, Google AdMob rewarded and interstitial ads with UMP GDPR consent, and 35 Firebase Analytics events.",
+      "Mobile Optimization & Persistence: Applied Object Pooling to streaming room entities, VFX, and audio sources, paired with non-alloc Physics2D and HMAC-signed slide-deferred JSON saves.",
     ],
-    liveUrl: "https://github.com/lightvu25/Gravita",
-    liveLabel: "Gameplay",
-    sourceUrl: "https://github.com/lightvu25/Gravita",
+    liveUrl: "https://fakecomet.itch.io/xevyra",
+    liveLabel: "Play on Itch.io",
+    sourceUrl: "",
     sourceLabel: "GitHub",
+    mediaOrientation: "portrait",
     media: [
       {
-        id: "g1-tab-1",
+        id: "g1-demo",
         type: "video",
-        src: "",
-        poster: "/games/game-01/demo-1.svg",
-        label: "Core Gameplay",
+        src: "/games/game-01/demo.mp4",
+        poster: "/games/game-01/demo-poster.jpg",
+        label: "Video Demo",
         caption:
-          "Core Gameplay — Deterministic grid movement, slide mechanics & tactical navigation",
+          "Gameplay Demo — Slide-until-wall physics, power-ups & endless room streaming",
       },
       {
-        id: "g1-tab-2",
-        type: "video",
-        src: "",
-        poster: "/games/game-01/demo-2.svg",
-        label: "Game Systems",
-        caption:
-          "Game Systems — Modular hazards, interactive blocks & charge-based power-ups",
-      },
-      {
-        id: "g1-tab-3",
+        id: "g1-shot-1",
         type: "image",
-        src: "/games/game-01/demo-3.svg",
-        poster: "/games/game-01/demo-3.svg",
-        label: "UI & Progression",
+        src: "/games/game-01/shot-01.png",
+        label: "Lab Hub",
         caption:
-          "UI & Progression — Level progression, shop, missions & upgrade systems",
+          "Lab Hub — Sci-fi orbital menu, dual-currency HUD, missions & progression tabs",
+      },
+      {
+        id: "g1-shot-2",
+        type: "image",
+        src: "/games/game-01/shot-02.png",
+        label: "Maze Gameplay",
+        caption:
+          "Maze Gameplay — Deterministic grid navigation, star rating & active power-up bar",
+      },
+      {
+        id: "g1-shot-3",
+        type: "image",
+        src: "/games/game-01/shot-03.png",
+        label: "Slide Physics",
+        caption:
+          "Slide Physics — High-speed velocity trail, coin collection & tactical wall stops",
       },
     ],
   },
@@ -135,37 +236,44 @@ export const gameProjects: GameProject[] = [
       "Branching Progression: Designed a node-based path system with different encounters and challenges.",
       "Game Systems: Worked on inventory, item drops, pickups, resource management, and gameplay feedback.",
     ],
-    liveUrl: "https://github.com/lightvu25",
-    liveLabel: "Gameplay",
-    sourceUrl: "https://github.com/lightvu25",
+    liveUrl: "https://fakecomet.itch.io/echoes",
+    liveLabel: "Play on Itch.io",
+    sourceUrl: "",
     sourceLabel: "GitHub",
+    mediaOrientation: "landscape",
     media: [
       {
-        id: "g2-tab-1",
+        id: "g2-demo",
         type: "video",
-        src: "",
-        poster: "/games/game-02/demo-1.svg",
-        label: "Combat Gameplay",
+        src: "/games/game-02/demo.mp4",
+        poster: "/games/game-02/demo-poster.jpg",
+        label: "Video Demo",
         caption:
-          "Combat Gameplay — Modular 2D action roguelite combat & enemy evolution",
+          "Gameplay Demo — 2D action roguelite combat, Echoes, Relics & enemy evolution",
       },
       {
-        id: "g2-tab-2",
-        type: "video",
-        src: "",
-        poster: "/games/game-02/demo-2.svg",
-        label: "Echoes & Relics",
-        caption:
-          "Echoes & Relics — Elemental combat modifiers, passive relics & build synergies",
-      },
-      {
-        id: "g2-tab-3",
+        id: "g2-shot-1",
         type: "image",
-        src: "/games/game-02/demo-3.svg",
-        poster: "/games/game-02/demo-3.svg",
-        label: "World & Level Generation",
+        src: "/games/game-02/shot-01.png",
+        label: "Title Screen",
         caption:
-          "World & Level Generation — Procedural room generation & branching node progression",
+          "Title Screen — Atmospheric pixel-art ruins & main menu presentation",
+      },
+      {
+        id: "g2-shot-2",
+        type: "image",
+        src: "/games/game-02/shot-02.png",
+        label: "Dungeon Combat",
+        caption:
+          "Dungeon Combat — Procedural room minimap, Echo ability slots & combat HUD",
+      },
+      {
+        id: "g2-shot-3",
+        type: "image",
+        src: "/games/game-02/shot-03.png",
+        label: "Branching Map",
+        caption:
+          "Branching Map — Node-based run progression through The Abyss",
       },
     ],
   },
@@ -198,43 +306,82 @@ export const gameProjects: GameProject[] = [
       "Automated Skill Usage: Implemented automatic skill usage, allowing bots to use available skills during combat.",
     ],
     liveUrl: "https://github.com/lightvu25",
-    liveLabel: "Gameplay",
-    sourceUrl: "https://github.com/lightvu25",
+    liveLabel: "Play on Google Play",
+    sourceUrl: "",
     sourceLabel: "GitHub",
+    mediaOrientation: "portrait",
     media: [
       {
-        id: "g3-tab-1",
+        id: "g3-demo",
         type: "video",
-        src: "",
-        poster: "/games/game-03/demo-1.svg",
-        label: "Offline Gameplay",
+        src: "/games/game-03/demo.mp4",
+        poster: "/games/game-03/demo-poster.jpg",
+        label: "Video Demo",
         caption:
-          "Offline Gameplay — Local single-player RPG adaptation & combat systems",
+          "Gameplay Demo — Offline RPG systems, Guild AI opponents & automated combat",
       },
       {
-        id: "g3-tab-2",
-        type: "video",
-        src: "",
-        poster: "/games/game-03/demo-2.svg",
-        label: "Guild AI Bot",
-        caption:
-          "Guild AI Bot — Seeded opponent generation & automated combat skill usage",
-      },
-      {
-        id: "g3-tab-3",
+        id: "g3-shot-1",
         type: "image",
-        src: "/games/game-03/demo-3.svg",
-        poster: "/games/game-03/demo-3.svg",
-        label: "Backend & Game Systems",
+        src: "/games/game-03/shot-01.png",
+        label: "Arena Combat",
         caption:
-          "Backend & Game Systems — Offline request routing & local data architecture",
+          "Arena Combat — Turn-based squad battles with automated AI skill usage",
+      },
+      {
+        id: "g3-shot-2",
+        type: "image",
+        src: "/games/game-03/shot-02.png",
+        label: "Journey Mode",
+        caption:
+          "Journey Mode — Stage exploration, encounters & auto-battle progression",
+      },
+      {
+        id: "g3-shot-3",
+        type: "image",
+        src: "/games/game-03/shot-03.png",
+        label: "Castle Rooms",
+        caption:
+          "Castle Rooms — Throne Room, Dynasty & Diplomacy Room management",
+      },
+      {
+        id: "g3-shot-4",
+        type: "image",
+        src: "/games/game-03/shot-04.png",
+        label: "Kingdom Economy",
+        caption:
+          "Kingdom Economy — Field & Village resource production and boost loops",
+      },
+      {
+        id: "g3-shot-5",
+        type: "image",
+        src: "/games/game-03/shot-05.png",
+        label: "Guild Directory",
+        caption:
+          "Guild Directory — Offline Guild system populated with seeded AI guilds",
+      },
+      {
+        id: "g3-shot-6",
+        type: "image",
+        src: "/games/game-03/shot-06.png",
+        label: "Guild War Map",
+        caption:
+          "Guild War Map — Territory conquest map & seeded Guild AI bot battles",
+      },
+      {
+        id: "g3-shot-7",
+        type: "image",
+        src: "/games/game-03/shot-07.png",
+        label: "Recruitment Hall",
+        caption:
+          "Recruitment Hall — Worker's Hall & Matchmaker's House unit roster",
       },
     ],
   },
   {
     id: "game-04",
     index: "04",
-    title: "ADHD DUNGEON",
+    title: "ADHD SQUAD: DUNGEON MASTERS",
     subtitle: "3D Action Dungeon",
     genre: "3D Action / Adventure",
     engine: "Cocos Creator 3.8.8 · TypeScript",
@@ -261,37 +408,81 @@ export const gameProjects: GameProject[] = [
       "Gameplay Management: Developed game states, victory and defeat handling, retry flow, and combat UI.",
       "Combat Feedback: Integrated camera follow, camera shake, and skeletal animation handling.",
     ],
-    liveUrl: "https://github.com/lightvu25",
-    liveLabel: "Gameplay",
-    sourceUrl: "https://github.com/lightvu25",
+    sourceUrl: "",
     sourceLabel: "GitHub",
+    downloadsLabel: "Downloads",
+    downloads: [
+      {
+        label: "ADHD Dungeon Demo v1.0",
+        url: "/games/game-04/downloads/adhd-demo_1.0.html",
+        meta: "Playable HTML · 9.0 MB",
+      },
+      {
+        label: "ADHD Mage v2.0",
+        url: "/games/game-04/downloads/adhd-mage-20.html",
+        meta: "Playable HTML · 4.8 MB",
+      },
+      {
+        label: "AppLovin Playable — Mage",
+        url: "/games/game-04/downloads/261216_AppLovin_adhd-mage.html",
+        meta: "Playable HTML · 3.4 MB",
+      },
+      {
+        label: "Lucky Chests Mage",
+        url: "/games/game-04/downloads/LuckyChetsMage-HTML.html",
+        meta: "Playable HTML · 4.8 MB",
+      },
+    ],
+    mediaOrientation: "portrait",
     media: [
       {
-        id: "g4-tab-1",
+        id: "g4-demo",
         type: "video",
-        src: "",
-        poster: "/games/game-04/demo-1.svg",
-        label: "Core Gameplay",
+        src: "/games/game-04/demo.mp4",
+        poster: "/games/game-04/demo-poster.jpg",
+        label: "Video Demo",
         caption:
-          "Core Gameplay — 3D action dungeon movement, controls & real-time combat",
+          "Gameplay Demo — 3D dungeon action, Mage spells, portal progression & combat",
       },
       {
-        id: "g4-tab-2",
-        type: "video",
-        src: "",
-        poster: "/games/game-04/demo-2.svg",
-        label: "Combat & Enemy AI",
-        caption:
-          "Combat & Enemy AI — Telegraphed enemy state machine, projectiles & dodge timing",
-      },
-      {
-        id: "g4-tab-3",
+        id: "g4-shot-1",
         type: "image",
-        src: "/games/game-04/demo-3.svg",
-        poster: "/games/game-04/demo-3.svg",
-        label: "Abilities & Hazards",
+        src: "/games/game-04/shot-01.png",
+        label: "Skill Selection",
         caption:
-          "Abilities & Hazards — Time Freeze ability & timed environmental traps",
+          "Skill Selection — Choose from 6 elemental Mage abilities before entering battle",
+      },
+      {
+        id: "g4-shot-2",
+        type: "image",
+        src: "/games/game-04/shot-02.png",
+        label: "Dungeon Combat",
+        caption:
+          "Dungeon Combat — Real-time 3D combat against skeleton waves & spell VFX",
+      },
+      {
+        id: "g4-shot-3",
+        type: "image",
+        src: "/games/game-04/shot-03.png",
+        label: "Skeleton King",
+        caption:
+          "Skeleton King — Boss encounter with horde waves & health bar HUD",
+      },
+      {
+        id: "g4-shot-4",
+        type: "image",
+        src: "/games/game-04/shot-04.png",
+        label: "Spell Effects",
+        caption:
+          "Spell Effects — AoE bursts, enemy health bars & floating damage numbers",
+      },
+      {
+        id: "g4-shot-5",
+        type: "image",
+        src: "/games/game-04/shot-05.png",
+        label: "Horde Action",
+        caption:
+          "Horde Action — Multi-hit crit combos & courtyard dodge maneuvers",
       },
     ],
   },

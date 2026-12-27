@@ -348,6 +348,7 @@ body {
 
 .pixel-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 .pixel-scrollbar::-webkit-scrollbar-track {
